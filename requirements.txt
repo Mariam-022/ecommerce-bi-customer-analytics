@@ -12,3 +12,4 @@ pyodbc
 python-dotenv
 joblib
 jupyter
+openpyxl
