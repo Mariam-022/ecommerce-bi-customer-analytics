@@ -46,18 +46,36 @@ import pandas as pd
 import seaborn as sns
 from scipy import stats
 
-
 REQUIRED_COLUMNS = {
-    "order_id", "customer_id", "customer_segment", "product_id", "category",
-    "price", "quantity", "sales", "order_date", "shipping_date",
-    "delivery_status", "payment_method", "device_type", "channel",
-    "street", "city", "state", "zip",
+    "order_id",
+    "customer_id",
+    "customer_segment",
+    "product_id",
+    "category",
+    "price",
+    "quantity",
+    "sales",
+    "order_date",
+    "shipping_date",
+    "delivery_status",
+    "payment_method",
+    "device_type",
+    "channel",
+    "street",
+    "city",
+    "state",
+    "zip",
 }
 
 NUMERIC_COLUMNS = ["price", "quantity", "sales"]
 CATEGORICAL_COLUMNS = [
-    "customer_segment", "category", "delivery_status", "payment_method",
-    "device_type", "channel", "state",
+    "customer_segment",
+    "category",
+    "delivery_status",
+    "payment_method",
+    "device_type",
+    "channel",
+    "state",
 ]
 
 
@@ -83,9 +101,15 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--server", default=r"localhost\SQLEXPRESS", help="SQL Server instance")
     parser.add_argument("--database", default="NEW_DWH", help="SQL Server database")
-    parser.add_argument("--driver", default="ODBC Driver 17 for SQL Server", help="Installed ODBC driver name")
-    parser.add_argument("--sql-user", default=None, help="SQL login; omit for Windows Authentication")
-    parser.add_argument("--sql-password", default=None, help="SQL password; do not save it in the script")
+    parser.add_argument(
+        "--driver", default="ODBC Driver 17 for SQL Server", help="Installed ODBC driver name"
+    )
+    parser.add_argument(
+        "--sql-user", default=None, help="SQL login; omit for Windows Authentication"
+    )
+    parser.add_argument(
+        "--sql-password", default=None, help="SQL password; do not save it in the script"
+    )
     return parser.parse_args()
 
 
@@ -133,8 +157,9 @@ def load_from_sql_server(
 ) -> pd.DataFrame:
     """Read one row per Fact_Sales record from the NEW_DWH star schema."""
     try:
-        from sqlalchemy import create_engine, text
         from urllib.parse import quote_plus
+
+        from sqlalchemy import create_engine, text
     except ImportError as exc:
         raise RuntimeError(
             "SQL Server mode requires sqlalchemy and pyodbc. "
@@ -265,12 +290,18 @@ def customer_features(order_df: pd.DataFrame) -> pd.DataFrame:
         channels_used=("channel", "nunique"),
         devices_used=("device_type", "nunique"),
     )
-    grouped["return_rate"] = order_df.assign(
-        is_returned=(order_df["delivery_status"].eq("Returned")).astype(int)
-    ).groupby("customer_id")["is_returned"].mean().to_numpy()
-    grouped["delivery_success_rate"] = order_df.assign(
-        is_delivered=(order_df["delivery_status"].eq("Delivered")).astype(int)
-    ).groupby("customer_id")["is_delivered"].mean().to_numpy()
+    grouped["return_rate"] = (
+        order_df.assign(is_returned=(order_df["delivery_status"].eq("Returned")).astype(int))
+        .groupby("customer_id")["is_returned"]
+        .mean()
+        .to_numpy()
+    )
+    grouped["delivery_success_rate"] = (
+        order_df.assign(is_delivered=(order_df["delivery_status"].eq("Delivered")).astype(int))
+        .groupby("customer_id")["is_delivered"]
+        .mean()
+        .to_numpy()
+    )
     grouped["customer_lifetime_days"] = (
         order_df.groupby("customer_id")["order_date"].max().to_numpy()
         - order_df.groupby("customer_id")["order_date"].min().to_numpy()
@@ -296,22 +327,26 @@ def iqr_outliers(df: pd.DataFrame, columns: Iterable[str]) -> pd.DataFrame:
         iqr = q3 - q1
         lower, upper = q1 - 1.5 * iqr, q3 + 1.5 * iqr
         mask = (series < lower) | (series > upper)
-        rows.append({
-            "feature": column,
-            "q1": q1,
-            "q3": q3,
-            "lower_bound": lower,
-            "upper_bound": upper,
-            "outlier_count": int(mask.sum()),
-            "outlier_percent": float(mask.mean() * 100),
-        })
+        rows.append(
+            {
+                "feature": column,
+                "q1": q1,
+                "q3": q3,
+                "lower_bound": lower,
+                "upper_bound": upper,
+                "outlier_count": int(mask.sum()),
+                "outlier_percent": float(mask.mean() * 100),
+            }
+        )
     return pd.DataFrame(rows)
 
 
 def categorical_summary(df: pd.DataFrame, columns: Iterable[str]) -> pd.DataFrame:
     parts = []
     for column in columns:
-        counts = df[column].value_counts(dropna=False).rename_axis("value").reset_index(name="count")
+        counts = (
+            df[column].value_counts(dropna=False).rename_axis("value").reset_index(name="count")
+        )
         counts.insert(0, "feature", column)
         counts["percent"] = counts["count"] / len(df) * 100
         parts.append(counts)
@@ -328,27 +363,31 @@ def statistical_tests(order_df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFram
     for left, right in [("price", "sales"), ("quantity", "sales"), ("shipping_days", "sales")]:
         x, y = order_df[left].astype(float), order_df[right].astype(float)
         rho, p_value = stats.spearmanr(x, y, nan_policy="omit")
-        numeric_rows.append({
-            "test": "Spearman rank correlation",
-            "variable_1": left,
-            "variable_2": right,
-            "statistic": float(rho),
-            "p_value": float(p_value),
-            "significant_at_0_05": bool(p_value < 0.05),
-        })
+        numeric_rows.append(
+            {
+                "test": "Spearman rank correlation",
+                "variable_1": left,
+                "variable_2": right,
+                "statistic": float(rho),
+                "p_value": float(p_value),
+                "significant_at_0_05": bool(p_value < 0.05),
+            }
+        )
 
     # Kruskal-Wallis tests compare sales across independent categories.
     for column in ["category", "customer_segment", "channel", "device_type"]:
         groups = [g["sales"].to_numpy() for _, g in order_df.groupby(column, observed=True)]
         statistic, p_value = stats.kruskal(*groups)
-        numeric_rows.append({
-            "test": "Kruskal-Wallis",
-            "variable_1": "sales",
-            "variable_2": column,
-            "statistic": float(statistic),
-            "p_value": float(p_value),
-            "significant_at_0_05": bool(p_value < 0.05),
-        })
+        numeric_rows.append(
+            {
+                "test": "Kruskal-Wallis",
+                "variable_1": "sales",
+                "variable_2": column,
+                "statistic": float(statistic),
+                "p_value": float(p_value),
+                "significant_at_0_05": bool(p_value < 0.05),
+            }
+        )
 
     categorical_rows = []
     for left, right in [
@@ -363,45 +402,69 @@ def statistical_tests(order_df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFram
         n = table.to_numpy().sum()
         min_dimension = min(table.shape) - 1
         cramers_v = np.sqrt((chi2 / n) / min_dimension) if min_dimension > 0 else np.nan
-        categorical_rows.append({
-            "test": "Chi-square independence",
-            "variable_1": left,
-            "variable_2": right,
-            "chi2": float(chi2),
-            "degrees_of_freedom": int(dof),
-            "p_value": float(p_value),
-            "cramers_v": float(cramers_v),
-            "significant_at_0_05": bool(p_value < 0.05),
-        })
+        categorical_rows.append(
+            {
+                "test": "Chi-square independence",
+                "variable_1": left,
+                "variable_2": right,
+                "chi2": float(chi2),
+                "degrees_of_freedom": int(dof),
+                "p_value": float(p_value),
+                "cramers_v": float(cramers_v),
+                "significant_at_0_05": bool(p_value < 0.05),
+            }
+        )
     return pd.DataFrame(numeric_rows), pd.DataFrame(categorical_rows)
 
 
 def build_aggregations(order_df: pd.DataFrame) -> dict[str, pd.DataFrame]:
-    monthly = order_df.assign(order_month_date=order_df["order_date"].dt.to_period("M").dt.to_timestamp())\
-        .groupby("order_month_date", as_index=False).agg(
+    monthly = (
+        order_df.assign(order_month_date=order_df["order_date"].dt.to_period("M").dt.to_timestamp())
+        .groupby("order_month_date", as_index=False)
+        .agg(
             orders=("order_id", "nunique"),
             total_sales=("sales", "sum"),
             average_order_value=("sales", "mean"),
             average_quantity=("quantity", "mean"),
             average_shipping_days=("shipping_days", "mean"),
         )
-    category = order_df.groupby("category", as_index=False).agg(
-        orders=("order_id", "nunique"), total_sales=("sales", "sum"),
-        average_order_value=("sales", "mean"), quantity_sold=("quantity", "sum"),
-    ).sort_values("total_sales", ascending=False)
-    channel = order_df.groupby("channel", as_index=False).agg(
-        orders=("order_id", "nunique"), total_sales=("sales", "sum"),
-        average_order_value=("sales", "mean"), delivered_rate=("delivery_status", lambda s: (s == "Delivered").mean()),
-    ).sort_values("total_sales", ascending=False)
-    state = order_df.groupby("state", as_index=False).agg(
-        orders=("order_id", "nunique"), total_sales=("sales", "sum"),
-        average_shipping_days=("shipping_days", "mean"),
-        returned_rate=("delivery_status", lambda s: (s == "Returned").mean()),
-    ).sort_values("total_sales", ascending=False)
+    )
+    category = (
+        order_df.groupby("category", as_index=False)
+        .agg(
+            orders=("order_id", "nunique"),
+            total_sales=("sales", "sum"),
+            average_order_value=("sales", "mean"),
+            quantity_sold=("quantity", "sum"),
+        )
+        .sort_values("total_sales", ascending=False)
+    )
+    channel = (
+        order_df.groupby("channel", as_index=False)
+        .agg(
+            orders=("order_id", "nunique"),
+            total_sales=("sales", "sum"),
+            average_order_value=("sales", "mean"),
+            delivered_rate=("delivery_status", lambda s: (s == "Delivered").mean()),
+        )
+        .sort_values("total_sales", ascending=False)
+    )
+    state = (
+        order_df.groupby("state", as_index=False)
+        .agg(
+            orders=("order_id", "nunique"),
+            total_sales=("sales", "sum"),
+            average_shipping_days=("shipping_days", "mean"),
+            returned_rate=("delivery_status", lambda s: (s == "Returned").mean()),
+        )
+        .sort_values("total_sales", ascending=False)
+    )
     return {"monthly": monthly, "category": category, "channel": channel, "state": state}
 
 
-def save_figures(order_df: pd.DataFrame, aggregations: dict[str, pd.DataFrame], output_dir: Path) -> None:
+def save_figures(
+    order_df: pd.DataFrame, aggregations: dict[str, pd.DataFrame], output_dir: Path
+) -> None:
     sns.set_theme(style="whitegrid", context="notebook")
 
     fig, axes = plt.subplots(2, 2, figsize=(15, 10))
@@ -410,9 +473,22 @@ def save_figures(order_df: pd.DataFrame, aggregations: dict[str, pd.DataFrame], 
     sns.boxplot(data=order_df, x="category", y="sales", ax=axes[0, 1], color="#93c5fd")
     axes[0, 1].tick_params(axis="x", rotation=35)
     axes[0, 1].set_title("Sales by Category")
-    sns.scatterplot(data=order_df.sample(min(3000, len(order_df)), random_state=42), x="price", y="sales", hue="quantity", alpha=0.65, ax=axes[1, 0])
+    sns.scatterplot(
+        data=order_df.sample(min(3000, len(order_df)), random_state=42),
+        x="price",
+        y="sales",
+        hue="quantity",
+        alpha=0.65,
+        ax=axes[1, 0],
+    )
     axes[1, 0].set_title("Price, Quantity, and Sales")
-    sns.countplot(data=order_df, x="delivery_status", order=order_df["delivery_status"].value_counts().index, ax=axes[1, 1], color="#10b981")
+    sns.countplot(
+        data=order_df,
+        x="delivery_status",
+        order=order_df["delivery_status"].value_counts().index,
+        ax=axes[1, 1],
+        color="#10b981",
+    )
     axes[1, 1].set_title("Delivery Status Counts")
     axes[1, 1].tick_params(axis="x", rotation=25)
     fig.tight_layout()
@@ -421,7 +497,9 @@ def save_figures(order_df: pd.DataFrame, aggregations: dict[str, pd.DataFrame], 
 
     monthly = aggregations["monthly"]
     fig, ax1 = plt.subplots(figsize=(13, 5))
-    sns.lineplot(data=monthly, x="order_month_date", y="total_sales", marker="o", ax=ax1, color="#1d4ed8")
+    sns.lineplot(
+        data=monthly, x="order_month_date", y="total_sales", marker="o", ax=ax1, color="#1d4ed8"
+    )
     ax1.set_title("Monthly Sales Trend")
     ax1.set_xlabel("Month")
     ax1.set_ylabel("Total Sales")
@@ -429,7 +507,14 @@ def save_figures(order_df: pd.DataFrame, aggregations: dict[str, pd.DataFrame], 
     fig.savefig(output_dir / "monthly_sales_trend.png", dpi=160, bbox_inches="tight")
     plt.close(fig)
 
-    pivot = pd.pivot_table(order_df, index="category", columns="customer_segment", values="sales", aggfunc="sum", fill_value=0)
+    pivot = pd.pivot_table(
+        order_df,
+        index="category",
+        columns="customer_segment",
+        values="sales",
+        aggfunc="sum",
+        fill_value=0,
+    )
     fig, ax = plt.subplots(figsize=(9, 5))
     sns.heatmap(pivot, annot=True, fmt=",.0f", cmap="Blues", ax=ax)
     ax.set_title("Sales Heatmap: Category × Customer Segment")
@@ -446,8 +531,12 @@ def write_outputs(order_df: pd.DataFrame, customer_df: pd.DataFrame, output_dir:
     checks = quality_checks(order_df)
     checks.to_csv(output_dir / "quality_checks.csv", index=False)
     summarize_numeric(order_df).to_csv(output_dir / "numeric_summary.csv", index=False)
-    categorical_summary(order_df, CATEGORICAL_COLUMNS).to_csv(output_dir / "categorical_summary.csv", index=False)
-    iqr_outliers(order_df, ["price", "quantity", "sales", "shipping_days"]).to_csv(output_dir / "outlier_summary.csv", index=False)
+    categorical_summary(order_df, CATEGORICAL_COLUMNS).to_csv(
+        output_dir / "categorical_summary.csv", index=False
+    )
+    iqr_outliers(order_df, ["price", "quantity", "sales", "shipping_days"]).to_csv(
+        output_dir / "outlier_summary.csv", index=False
+    )
     correlation = order_df[["price", "quantity", "sales", "shipping_days"]].corr(method="spearman")
     correlation.to_csv(output_dir / "spearman_correlation.csv")
 
@@ -462,8 +551,12 @@ def write_outputs(order_df: pd.DataFrame, customer_df: pd.DataFrame, output_dir:
     with pd.ExcelWriter(output_dir / "python_analysis_tables.xlsx", engine="openpyxl") as writer:
         checks.to_excel(writer, sheet_name="quality_checks", index=False)
         summarize_numeric(order_df).to_excel(writer, sheet_name="numeric_summary", index=False)
-        categorical_summary(order_df, CATEGORICAL_COLUMNS).to_excel(writer, sheet_name="categorical_summary", index=False)
-        iqr_outliers(order_df, ["price", "quantity", "sales", "shipping_days"]).to_excel(writer, sheet_name="outliers", index=False)
+        categorical_summary(order_df, CATEGORICAL_COLUMNS).to_excel(
+            writer, sheet_name="categorical_summary", index=False
+        )
+        iqr_outliers(order_df, ["price", "quantity", "sales", "shipping_days"]).to_excel(
+            writer, sheet_name="outliers", index=False
+        )
         numeric_tests.to_excel(writer, sheet_name="numeric_tests", index=False)
         categorical_tests.to_excel(writer, sheet_name="categorical_tests", index=False)
         for name, table in aggregations.items():
