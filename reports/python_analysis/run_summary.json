@@ -1,0 +1,11 @@
+{
+  "rows": 10000,
+  "customers": 2713,
+  "products": 999,
+  "date_from": "2024-04-20",
+  "date_to": "2025-04-19",
+  "total_sales": 5334932.86,
+  "average_order_value": 533.49,
+  "average_shipping_days": 4.01,
+  "quality_checks_passed": true
+}

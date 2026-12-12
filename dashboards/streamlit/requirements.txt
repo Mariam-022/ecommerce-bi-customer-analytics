@@ -1,0 +1,4 @@
+# Libraries for the Streamlit Cloud deployment (no SQL Server there, so the app uses the CSV)
+streamlit==1.68.0
+plotly==7.2.0
+pandas==3.1.2

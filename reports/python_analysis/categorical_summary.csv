@@ -1,0 +1,76 @@
+feature,value,count,percent
+customer_segment,VIP,5149,51.49
+customer_segment,Returning,4285,42.85
+customer_segment,New,566,5.66
+category,Home,1713,17.130000000000003
+category,Electronics,1694,16.939999999999998
+category,Beauty,1682,16.82
+category,Toys,1666,16.66
+category,Books,1625,16.25
+category,Clothing,1620,16.2
+delivery_status,Delivered,7047,70.47
+delivery_status,Shipped,1938,19.38
+delivery_status,Pending,513,5.13
+delivery_status,Returned,502,5.0200000000000005
+payment_method,Apple Pay,2068,20.68
+payment_method,Debit Card,2002,20.02
+payment_method,Google Pay,1986,19.86
+payment_method,PayPal,1977,19.77
+payment_method,Credit Card,1967,19.67
+device_type,Desktop,3383,33.83
+device_type,Tablet,3339,33.39
+device_type,Mobile,3278,32.78
+channel,Social,2566,25.66
+channel,Paid Search,2525,25.25
+channel,Email,2474,24.740000000000002
+channel,Organic,2435,24.349999999999998
+state,Mississippi,223,2.23
+state,Florida,221,2.21
+state,Idaho,221,2.21
+state,Oregon,220,2.1999999999999997
+state,Michigan,218,2.18
+state,Kentucky,217,2.17
+state,Delaware,217,2.17
+state,West Virginia,216,2.16
+state,Tennessee,215,2.15
+state,Pennsylvania,214,2.1399999999999997
+state,New Mexico,214,2.1399999999999997
+state,New York,212,2.12
+state,Utah,212,2.12
+state,Nebraska,211,2.11
+state,California,211,2.11
+state,Iowa,211,2.11
+state,North Dakota,210,2.1
+state,Alabama,210,2.1
+state,Texas,208,2.08
+state,Nevada,204,2.04
+state,Virginia,202,2.02
+state,Colorado,202,2.02
+state,Louisiana,201,2.01
+state,Georgia,199,1.9900000000000002
+state,Missouri,199,1.9900000000000002
+state,Minnesota,198,1.9800000000000002
+state,North Carolina,197,1.97
+state,Alaska,197,1.97
+state,South Dakota,196,1.96
+state,Montana,195,1.95
+state,Rhode Island,195,1.95
+state,Ohio,195,1.95
+state,Arizona,194,1.94
+state,South Carolina,193,1.9300000000000002
+state,Maine,193,1.9300000000000002
+state,Indiana,192,1.92
+state,Massachusetts,192,1.92
+state,Vermont,191,1.91
+state,New Jersey,190,1.9
+state,Hawaii,189,1.8900000000000001
+state,Oklahoma,188,1.8800000000000001
+state,Maryland,188,1.8800000000000001
+state,Arkansas,187,1.87
+state,New Hampshire,187,1.87
+state,Connecticut,186,1.8599999999999999
+state,Wisconsin,180,1.7999999999999998
+state,Kansas,179,1.79
+state,Washington,174,1.7399999999999998
+state,Wyoming,173,1.73
+state,Illinois,163,1.63

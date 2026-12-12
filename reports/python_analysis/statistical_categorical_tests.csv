@@ -1,0 +1,6 @@
+test,variable_1,variable_2,chi2,degrees_of_freedom,p_value,cramers_v,significant_at_0_05
+Chi-square independence,customer_segment,delivery_status,12.680628543694723,6,0.04839742947473273,0.02517998068277131,True
+Chi-square independence,category,delivery_status,12.175873392760195,15,0.6656709381121113,0.020146028055806432,False
+Chi-square independence,channel,delivery_status,8.844899641666936,9,0.4517129031042191,0.01717061408498731,False
+Chi-square independence,device_type,delivery_status,7.899585262996633,6,0.2455526665843686,0.019874085215421406,False
+Chi-square independence,payment_method,delivery_status,11.057227056871215,12,0.5240207914705173,0.01919828729936711,False

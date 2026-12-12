@@ -1,0 +1,10 @@
+check,value,expected,passed
+row_count,10000,informational,True
+column_count,29,informational,True
+duplicate_full_rows,0,must be 0,True
+duplicate_order_id,0,must be 0,True
+missing_cells,0,must be 0,True
+sales_formula_mismatches,0,must be 0,True
+shipping_before_order,0,must be 0,True
+non_positive_price,0,must be 0,True
+non_positive_quantity,0,must be 0,True

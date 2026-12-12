@@ -1,0 +1,8 @@
+test,variable_1,variable_2,statistic,p_value,significant_at_0_05
+Spearman rank correlation,price,sales,0.7525700604044467,0.0,True
+Spearman rank correlation,quantity,sales,0.5889638263402862,0.0,True
+Spearman rank correlation,shipping_days,sales,0.024052329637958225,0.016160068752486868,True
+Kruskal-Wallis,sales,category,1.1490158487949178,0.9496740813490694,False
+Kruskal-Wallis,sales,customer_segment,3.4801666443212738,0.17550577648724708,False
+Kruskal-Wallis,sales,channel,4.675507945584378,0.19715952670815243,False
+Kruskal-Wallis,sales,device_type,0.49910699409611053,0.7791485975643435,False
