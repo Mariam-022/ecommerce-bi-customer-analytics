@@ -10,9 +10,9 @@ import pandas as pd
 # ---------------------------------------------------------------------
 # This script is stored in BIDM_Project/ETL, so its parent is the project root.
 PROJECT_DIR = Path(__file__).resolve().parent.parent
-SOURCE_FILE = PROJECT_DIR / "Data" / "Source" / "orders_dataset.xlsx"
-TRANSFORMED_DIR = PROJECT_DIR / "Data" / "Transformed"
-OUTPUT_DIR = PROJECT_DIR / "Output"
+SOURCE_FILE = PROJECT_DIR / "data" / "raw" / "orders_dataset.xlsx"
+TRANSFORMED_DIR = PROJECT_DIR / "data" / "processed"
+OUTPUT_DIR = PROJECT_DIR / "reports"
 
 pd.set_option("display.max_columns", None)
 pd.set_option("display.width", 140)
@@ -196,8 +196,7 @@ TRANSFORMED_DIR.mkdir(parents=True, exist_ok=True)
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 transformed_file = TRANSFORMED_DIR / "orders_transformed.xlsx"
-profile_file = OUTPUT_DIR / "data_quality_profile.xlsx"
-
+profile_file = TRANSFORMED_DIR / "data_quality_profile.xlsx"
 transformed.to_excel(transformed_file, index=False)
 
 with pd.ExcelWriter(profile_file, engine="openpyxl") as writer:
