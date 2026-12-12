@@ -4,10 +4,10 @@ from pathlib import Path
 import pandas as pd
 
 # تحديد مسار المشروع
-BASE_DIR = Path(r"C:\Users\HP\Desktop\project\BIDM_Project")
+BASE_DIR = Path(__file__).resolve().parent.parent
 
 # قراءة ملف البيانات
-INPUT_FILE = BASE_DIR / "Data" / "Transformed" / "orders_transformed.xlsx"
+INPUT_FILE = BASE_DIR / "data" / "processed" / "orders_transformed.xlsx"
 df = pd.read_excel(INPUT_FILE)
 
 print("FINAL DATA QUALITY CHECKS")
