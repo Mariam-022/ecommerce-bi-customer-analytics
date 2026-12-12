@@ -328,7 +328,8 @@ with tab_map:
 
     # Label on each state: state code + value
     if map_measure in ["Sales", "Avg_order_value"]:
-        values = by_state[map_measure].apply(lambda v: f"${v / 1000:,.0f}K" if v >= 1000 else f"${v:,.0f}")
+        values = by_state[map_measure].apply(
+            lambda v: f"${v / 1000:,.0f}K" if v >= 1000 else f"${v:,.0f}")
     elif map_measure == "Return_rate":
         values = (by_state[map_measure] * 100).round(1).astype(str) + "%"
     elif map_measure == "Shipping_days":
