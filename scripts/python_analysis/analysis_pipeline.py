@@ -27,9 +27,9 @@ For Excel-only testing:
         --output Output/python_analysis
 
 Outputs:
-    - CSV tables for profiling, statistical tests, aggregations, and features
-    - PNG figures for EDA
-    - Excel workbook containing the main analytical tables
+- CSV tables for profiling, statistical tests, aggregations, and features
+- PNG figures for EDA
+- Excel workbook containing the main analytical tables
 """
 
 from __future__ import annotations
@@ -84,19 +84,19 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--source",
         choices=["sqlserver", "excel"],
-        default="sqlserver",
+        default="excel",
         help="Data source. SQL Server is the required project source; Excel is for testing only.",
     )
     parser.add_argument(
         "--input",
         type=Path,
-        default=Path("Data/Source/orders_dataset.xlsx"),
+        default=Path("data/raw/orders_dataset.xlsx"),
         help="Path to the source Excel workbook",
     )
     parser.add_argument(
         "--output",
         type=Path,
-        default=Path("Output/python_analysis"),
+        default=Path("reports/python_analysis"),
         help="Directory for analytical outputs",
     )
     parser.add_argument("--server", default=r"localhost\SQLEXPRESS", help="SQL Server instance")
@@ -304,7 +304,7 @@ def customer_features(order_df: pd.DataFrame) -> pd.DataFrame:
     )
     grouped["customer_lifetime_days"] = (
         order_df.groupby("customer_id")["order_date"].max().to_numpy()
-        - order_df.groupby("customer_id")["order_date"].min().to_numpy()
+- order_df.groupby("customer_id")["order_date"].min().to_numpy()
     ) / np.timedelta64(1, "D")
     grouped["customer_lifetime_days"] = grouped["customer_lifetime_days"].astype(float)
     return grouped
