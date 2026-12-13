@@ -12,6 +12,9 @@ from models.customer_segmentation.preprocessing import (
     load_customer_data,
     prepare_features,
 )
+from models.customer_segmentation.profiling import (
+    profile_customer_segments,
+)
 
 # Project root directory
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -60,6 +63,10 @@ def run_pipeline() -> None:
 
     model, labels = train_kmeans(X_scaled)
 
+    # Customer-level cluster assignments
+    customer_results = df.copy()
+    customer_results["cluster"] = labels
+
     print(f"Clusters generated: {labels.nunique()}")
 
     # 4. Evaluate clustering
@@ -74,10 +81,17 @@ def run_pipeline() -> None:
     for metric, value in metrics.items():
         print(f"{metric}: {value:.4f}")
 
+    # Cluster distribution
     distribution = get_cluster_distribution(labels)
 
     print("\nCluster distribution:")
     print(distribution.to_string(index=False))
+
+    # Generate business segment profiles
+    profile = profile_customer_segments(customer_results)
+
+    print("\nCustomer segment profiles:")
+    print(profile.to_string(index=False))
 
     # 5. Save outputs
     print("\n[5/5] Saving outputs...")
@@ -85,9 +99,6 @@ def run_pipeline() -> None:
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
     # Customer-level cluster assignments
-    customer_results = df.copy()
-    customer_results["cluster"] = labels
-
     customer_results.to_csv(
         OUTPUT_DIR / "customer_segments.csv",
         index=False,
@@ -104,6 +115,12 @@ def run_pipeline() -> None:
     # Cluster distribution
     distribution.to_csv(
         OUTPUT_DIR / "cluster_distribution.csv",
+        index=False,
+    )
+
+    # Customer segment profiles
+    profile.to_csv(
+        OUTPUT_DIR / "segment_profile.csv",
         index=False,
     )
 
