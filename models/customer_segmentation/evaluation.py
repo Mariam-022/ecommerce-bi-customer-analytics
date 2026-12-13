@@ -1,10 +1,9 @@
 
 import pandas as pd
-
 from sklearn.metrics import (
-    silhouette_score,
-    davies_bouldin_score,
     calinski_harabasz_score,
+    davies_bouldin_score,
+    silhouette_score,
 )
 
 

@@ -2,7 +2,6 @@
 import pandas as pd
 from sklearn.cluster import KMeans
 
-
 # Selected configuration based on model evaluation
 N_CLUSTERS = 5
 RANDOM_STATE = 42

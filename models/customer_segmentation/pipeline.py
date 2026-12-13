@@ -3,16 +3,15 @@ from pathlib import Path
 
 import pandas as pd
 
-from models.customer_segmentation.preprocessing import (
-    load_customer_data,
-    prepare_features,
-)
 from models.customer_segmentation.clustering import train_kmeans
 from models.customer_segmentation.evaluation import (
     evaluate_clustering,
     get_cluster_distribution,
 )
-
+from models.customer_segmentation.preprocessing import (
+    load_customer_data,
+    prepare_features,
+)
 
 # Project root directory
 PROJECT_ROOT = Path(__file__).resolve().parents[2]

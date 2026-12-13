@@ -5,7 +5,6 @@ import numpy as np
 import pandas as pd
 from sklearn.preprocessing import RobustScaler
 
-
 # Features used by the K-Means model.
 # customer_id is intentionally excluded.
 CLUSTER_FEATURES = [
