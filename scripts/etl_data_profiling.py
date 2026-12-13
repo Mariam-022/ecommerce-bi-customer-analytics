@@ -141,8 +141,7 @@ transformed["order_quarter"] = transformed["order_date"].dt.quarter
 transformed["order_day_name"] = transformed["order_date"].dt.day_name()
 
 # Assumption: Saturday and Sunday are treated as weekend days.
-transformed["is_weekend"] = transformed["order_date"].dt.dayofweek >= 5
-
+transformed["is_weekend"] = transformed["order_date"].dt.day_of_week >= 5
 # ZIP is an identifier, not a numeric measure. Store it as text and pad
 # to five characters. This formatting does not verify geographic validity.
 transformed["zip"] = (
