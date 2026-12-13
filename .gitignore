@@ -1,3 +1,4 @@
+
 # Secrets and local environment
 .env
 .env.*
@@ -40,11 +41,28 @@ data/processed/*
 # Generated artifacts: commit only intentionally reviewed outputs
 reports/generated/*
 !reports/generated/.gitkeep
+
+# Model source code
 models/*
 !models/.gitkeep
+
+# Customer segmentation
 !models/customer_segmentation/
 models/customer_segmentation/*
 !models/customer_segmentation/*.py
+
+# Association analysis
+!models/association_analysis/
+models/association_analysis/*
+!models/association_analysis/*.py
+
+# Generated customer segmentation reports
+reports/customer_segmentation/*
+!reports/customer_segmentation/.gitkeep
+
+# Generated association-analysis reports
+reports/association_analysis/*
+!reports/association_analysis/.gitkeep
 
 # Logs and temporary files
 *.log
