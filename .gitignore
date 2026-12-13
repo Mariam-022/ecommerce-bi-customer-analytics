@@ -42,6 +42,9 @@ reports/generated/*
 !reports/generated/.gitkeep
 models/*
 !models/.gitkeep
+!models/customer_segmentation/
+models/customer_segmentation/*
+!models/customer_segmentation/*.py
 
 # Logs and temporary files
 *.log
