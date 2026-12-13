@@ -190,8 +190,8 @@ ORDER BY Total DESC;
 GO
 
 /* 5b. Number of orders by Customer_Segment (rows) x Delivery_Status (columns)
-       -> shows the return / pending rate per segment */
-SELECT  Customer_Segment,
+       -> shows delivery-status counts per segment */
+       SELECT  Customer_Segment,
         [Delivered], [Shipped], [Pending], [Returned]
 FROM   (SELECT Customer_Segment, Delivery_Status, Order_ID FROM dw.vw_Sales_Cube) AS src
 PIVOT  (COUNT(Order_ID) FOR Delivery_Status IN ([Delivered], [Shipped], [Pending], [Returned])) AS pvt
@@ -205,6 +205,37 @@ SELECT  Category,
         ISNULL([1], 0) AS Q1, ISNULL([2], 0) AS Q2, ISNULL([3], 0) AS Q3, ISNULL([4], 0) AS Q4
 FROM   (SELECT Category, Order_Quarter, Sales FROM dw.vw_Sales_Cube WHERE Order_Year = 2024) AS src
 PIVOT  (SUM(Sales) FOR Order_Quarter IN ([1], [2], [3], [4])) AS pvt
+ORDER BY Category;
+GO
+
+/* 5d. Sales by Category (rows) x Year-Quarter (columns)
+       -> compares category sales across all available quarters in 2024 and 2025 */
+SELECT
+    Category,
+    ISNULL([2024-Q2], 0) AS [2024-Q2],
+    ISNULL([2024-Q3], 0) AS [2024-Q3],
+    ISNULL([2024-Q4], 0) AS [2024-Q4],
+    ISNULL([2025-Q1], 0) AS [2025-Q1],
+    ISNULL([2025-Q2], 0) AS [2025-Q2]
+FROM
+(
+    SELECT
+        Category,
+        CONCAT(Order_Year, '-Q', Order_Quarter) AS YearQuarter,
+        Sales
+    FROM dw.vw_Sales_Cube
+) AS src
+PIVOT
+(
+    SUM(Sales)
+    FOR YearQuarter IN (
+        [2024-Q2],
+        [2024-Q3],
+        [2024-Q4],
+        [2025-Q1],
+        [2025-Q2]
+    )
+) AS pvt
 ORDER BY Category;
 GO
 

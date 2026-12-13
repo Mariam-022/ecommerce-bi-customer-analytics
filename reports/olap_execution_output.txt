@@ -1,0 +1,232 @@
+Changed database context to 'NEW_DWH'.
+Fact_Rows   Total_Sales                             
+----------- ----------------------------------------
+      10000                               5334932.86
+
+(1 rows affected)
+Category                                           Orders      Units_Sold  Total_Sales                             
+-------------------------------------------------- ----------- ----------- ----------------------------------------
+Home                                                      1187        2585                                660018.19
+Electronics                                               1196        2534                                651505.73
+Beauty                                                    1212        2581                                612906.58
+Toys                                                      1159        2442                                600073.28
+Books                                                     1114        2344                                592989.14
+Clothing                                                  1084        2262                                586136.12
+
+(6 rows affected)
+Category                                           Customer_Segment                                   Channel                                            Orders      Total_Sales                             
+-------------------------------------------------- -------------------------------------------------- -------------------------------------------------- ----------- ----------------------------------------
+Beauty                                             Returning                                          Email                                                      181                                101612.96
+Beauty                                             Returning                                          Paid Search                                                188                                102810.64
+Beauty                                             VIP                                                Email                                                      223                                122084.77
+Beauty                                             VIP                                                Paid Search                                                212                                116705.87
+Electronics                                        Returning                                          Email                                                      185                                113356.13
+Electronics                                        Returning                                          Paid Search                                                183                                103534.40
+Electronics                                        VIP                                                Email                                                      226                                112827.56
+Electronics                                        VIP                                                Paid Search                                                207                                104780.56
+
+(8 rows affected)
+Year_Level Quarter_Level Month_Level Total_Sales                              Orders     
+---------- ------------- ----------- ---------------------------------------- -----------
+2024       2             4                                          171245.21         338
+2024       2             5                                          459730.04         831
+2024       2             6                                          445860.59         820
+2024       2             ALL MONTHS                                1076835.84        1989
+2024       3             7                                          450430.87         813
+2024       3             8                                          408858.89         829
+2024       3             9                                          414212.86         776
+2024       3             ALL MONTHS                                1273502.62        2418
+2024       4             10                                         465007.54         884
+2024       4             11                                         441851.41         836
+2024       4             12                                         446431.63         825
+2024       4             ALL MONTHS                                1353290.58        2545
+2024       ALL QUARTERS  ALL MONTHS                                3703629.04        6952
+2025       1             1                                          470023.44         887
+2025       1             2                                          406470.81         755
+2025       1             3                                          476589.29         870
+2025       1             ALL MONTHS                                1353083.54        2512
+2025       2             4                                          278220.28         536
+2025       2             ALL MONTHS                                 278220.28         536
+2025       ALL QUARTERS  ALL MONTHS                                1631303.82        3048
+ALL YEARS  ALL QUARTERS  ALL MONTHS                                5334932.86       10000
+
+(21 rows affected)
+State_Level                                        City_Level                                         Total_Sales                             
+-------------------------------------------------- -------------------------------------------------- ----------------------------------------
+Mississippi                                        ALL CITIES                                                                        131175.29
+Pennsylvania                                       ALL CITIES                                                                        125751.38
+Tennessee                                          ALL CITIES                                                                        125267.35
+Oregon                                             ALL CITIES                                                                        125211.27
+Idaho                                              ALL CITIES                                                                        124163.32
+Iowa                                               ALL CITIES                                                                        119567.67
+Delaware                                           ALL CITIES                                                                        115697.78
+Florida                                            ALL CITIES                                                                        114856.96
+West Virginia                                      ALL CITIES                                                                        113970.06
+South Dakota                                       ALL CITIES                                                                        113539.62
+Hawaii                                             ALL CITIES                                                                        112917.46
+North Carolina                                     ALL CITIES                                                                        112687.69
+North Dakota                                       ALL CITIES                                                                        112649.02
+Kentucky                                           ALL CITIES                                                                        110953.55
+Massachusetts                                      ALL CITIES                                                                        110182.47
+Alabama                                            ALL CITIES                                                                        109603.08
+Maine                                              ALL CITIES                                                                        109581.38
+Arizona                                            ALL CITIES                                                                        109156.69
+Montana                                            ALL CITIES                                                                        109094.41
+Georgia                                            ALL CITIES                                                                        108660.54
+Minnesota                                          ALL CITIES                                                                        108610.54
+California                                         ALL CITIES                                                                        108306.84
+New York                                           ALL CITIES                                                                        108123.28
+Utah                                               ALL CITIES                                                                        107905.14
+New Mexico                                         ALL CITIES                                                                        107811.28
+Indiana                                            ALL CITIES                                                                        107264.64
+Rhode Island                                       ALL CITIES                                                                        107042.18
+Louisiana                                          ALL CITIES                                                                        105071.96
+Ohio                                               ALL CITIES                                                                        105071.44
+New Jersey                                         ALL CITIES                                                                        104517.20
+Texas                                              ALL CITIES                                                                        104423.77
+Nevada                                             ALL CITIES                                                                        104343.03
+Virginia                                           ALL CITIES                                                                        102794.42
+Alaska                                             ALL CITIES                                                                        101868.51
+Oklahoma                                           ALL CITIES                                                                        101653.92
+Vermont                                            ALL CITIES                                                                        101456.23
+Missouri                                           ALL CITIES                                                                        101199.61
+Wisconsin                                          ALL CITIES                                                                        100171.79
+Nebraska                                           ALL CITIES                                                                         99407.31
+Kansas                                             ALL CITIES                                                                         98216.38
+Connecticut                                        ALL CITIES                                                                         98150.65
+Arkansas                                           ALL CITIES                                                                         98131.10
+South Carolina                                     ALL CITIES                                                                         96809.35
+Washington                                         ALL CITIES                                                                         96624.57
+Michigan                                           ALL CITIES                                                                         96037.77
+Colorado                                           ALL CITIES                                                                         94729.96
+New Hampshire                                      ALL CITIES                                                                         92284.78
+Maryland                                           ALL CITIES                                                                         92259.85
+Illinois                                           ALL CITIES                                                                         89146.36
+Wyoming                                            ALL CITIES                                                                         80812.01
+ALL STATES                                         ALL CITIES                                                                       5334932.86
+
+(51 rows affected)
+Order_Year Total_Sales                             
+---------- ----------------------------------------
+      2024                               3703629.04
+      2025                               1631303.82
+
+(2 rows affected)
+Order_Year Order_Quarter Total_Sales                             
+---------- ------------- ----------------------------------------
+      2024             2                               1076835.84
+      2024             3                               1273502.62
+      2024             4                               1353290.58
+
+(3 rows affected)
+Order_Year Order_Quarter Order_Month Total_Sales                             
+---------- ------------- ----------- ----------------------------------------
+      2024             4          10                                465007.54
+      2024             4          11                                441851.41
+      2024             4          12                                446431.63
+
+(3 rows affected)
+Full_Date        Order_Day_Name       Total_Sales                              Orders     
+---------------- -------------------- ---------------------------------------- -----------
+      2024-12-01 Sunday                                               14576.78          28
+      2024-12-02 Monday                                               10462.20          25
+      2024-12-03 Tuesday                                              15534.55          36
+      2024-12-04 Wednesday                                            16341.99          25
+      2024-12-05 Thursday                                             15899.97          29
+      2024-12-06 Friday                                                8930.68          19
+      2024-12-07 Saturday                                             19340.97          27
+      2024-12-08 Sunday                                               15517.18          22
+      2024-12-09 Monday                                               21213.59          33
+      2024-12-10 Tuesday                                              13584.35          22
+      2024-12-11 Wednesday                                            12103.09          22
+      2024-12-12 Thursday                                             12071.22          23
+      2024-12-13 Friday                                               14946.05          29
+      2024-12-14 Saturday                                             14871.51          26
+      2024-12-15 Sunday                                               12199.95          21
+      2024-12-16 Monday                                               10763.68          30
+      2024-12-17 Tuesday                                              13687.50          19
+      2024-12-18 Wednesday                                            10029.73          21
+      2024-12-19 Thursday                                             17988.75          28
+      2024-12-20 Friday                                               19581.86          39
+      2024-12-21 Saturday                                             17571.40          28
+      2024-12-22 Sunday                                                7124.29          21
+      2024-12-23 Monday                                                9739.96          20
+      2024-12-24 Tuesday                                              13262.77          33
+      2024-12-25 Wednesday                                            17972.76          31
+      2024-12-26 Thursday                                             14924.31          29
+      2024-12-27 Friday                                               14714.93          27
+      2024-12-28 Saturday                                             13690.89          24
+      2024-12-29 Sunday                                               18061.96          32
+      2024-12-30 Monday                                               12816.50          26
+      2024-12-31 Tuesday                                              16906.26          30
+
+(31 rows affected)
+Category                                           Email                                    Organic                                  Paid Search                              Social                                   Total                                   
+-------------------------------------------------- ---------------------------------------- ---------------------------------------- ---------------------------------------- ---------------------------------------- ----------------------------------------
+Home                                                                              223616.58                                224727.47                                233875.47                                239175.33                                921394.85
+Electronics                                                                       243573.73                                206745.14                                217550.73                                242283.51                                910153.11
+Beauty                                                                            237553.65                                203393.26                                231266.52                                216609.76                                888823.19
+Toys                                                                              235668.56                                208770.37                                221051.97                                222956.80                                888447.70
+Clothing                                                                          205540.85                                212414.89                                216470.41                                229203.30                                863629.45
+Books                                                                             203781.26                                213684.54                                236850.16                                208168.60                                862484.56
+
+(6 rows affected)
+Customer_Segment                                   Delivered   Shipped     Pending     Returned   
+-------------------------------------------------- ----------- ----------- ----------- -----------
+New                                                        394         109          32          31
+Returning                                                 2985         869         196         235
+VIP                                                       3668         960         285         236
+
+(3 rows affected)
+Category                                           Q1                                       Q2                                       Q3                                       Q4                                      
+-------------------------------------------------- ---------------------------------------- ---------------------------------------- ---------------------------------------- ----------------------------------------
+Beauty                                                                                  .00                                162122.23                                224629.78                                226154.57
+Books                                                                                   .00                                180656.19                                208437.63                                203895.32
+Clothing                                                                                .00                                162769.25                                194002.91                                229363.96
+Electronics                                                                             .00                                191446.43                                220259.29                                239800.01
+Home                                                                                    .00                                213066.26                                203686.48                                243265.45
+Toys                                                                                    .00                                166775.48                                222486.53                                210811.27
+
+(6 rows affected)
+Category                                           2024-Q2                                  2024-Q3                                  2024-Q4                                  2025-Q1                                  2025-Q2                                 
+-------------------------------------------------- ---------------------------------------- ---------------------------------------- ---------------------------------------- ---------------------------------------- ----------------------------------------
+Beauty                                                                            162122.23                                224629.78                                226154.57                                231016.11                                 44900.50
+Books                                                                             180656.19                                208437.63                                203895.32                                232609.83                                 36885.59
+Clothing                                                                          162769.25                                194002.91                                229363.96                                224784.91                                 52708.42
+Electronics                                                                       191446.43                                220259.29                                239800.01                                210402.33                                 48245.05
+Home                                                                              213066.26                                203686.48                                243265.45                                215562.51                                 45814.15
+Toys                                                                              166775.48                                222486.53                                210811.27                                238707.85                                 49666.57
+
+(6 rows affected)
+Category_Level                                     Segment_Level                                      Total_Sales                             
+-------------------------------------------------- -------------------------------------------------- ----------------------------------------
+Beauty                                             New                                                                                50343.47
+Beauty                                             Returning                                                                         391258.89
+Beauty                                             VIP                                                                               447220.83
+Beauty                                             ALL                                                                               888823.19
+Books                                              New                                                                                43010.37
+Books                                              Returning                                                                         377975.56
+Books                                              VIP                                                                               441498.63
+Books                                              ALL                                                                               862484.56
+Clothing                                           New                                                                                47329.99
+Clothing                                           Returning                                                                         365649.91
+Clothing                                           VIP                                                                               450649.55
+Clothing                                           ALL                                                                               863629.45
+Electronics                                        New                                                                                52120.27
+Electronics                                        Returning                                                                         405726.94
+Electronics                                        VIP                                                                               452305.90
+Electronics                                        ALL                                                                               910153.11
+Home                                               New                                                                                58304.47
+Home                                               Returning                                                                         391632.32
+Home                                               VIP                                                                               471458.06
+Home                                               ALL                                                                               921394.85
+Toys                                               New                                                                                44730.55
+Toys                                               Returning                                                                         384163.02
+Toys                                               VIP                                                                               459554.13
+Toys                                               ALL                                                                               888447.70
+ALL                                                New                                                                               295839.12
+ALL                                                Returning                                                                        2316406.64
+ALL                                                VIP                                                                              2722687.10
+ALL                                                ALL                                                                              5334932.86
+
+(28 rows affected)
