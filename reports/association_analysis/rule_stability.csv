@@ -1,0 +1,317 @@
+segment,rule,discovery_count,significant_count,positive_significant_count,negative_significant_count,mean_test_lift,discovery_rate,significance_rate
+Frequent,"Books, Clothing -> Home",10,2,0,2,0.8856778972784218,1.0,0.2
+Frequent,"Books, Home -> Clothing",10,2,0,2,0.9083405516245173,1.0,0.2
+Frequent,"Books, Toys -> Electronics",10,2,0,2,0.8752465808940008,1.0,0.2
+Frequent,"Clothing, Home -> Toys",10,2,0,2,0.8567081915909542,1.0,0.2
+Frequent,"Clothing, Toys -> Home",10,2,0,2,0.8673259187863624,1.0,0.2
+Frequent,"Home, Toys -> Clothing",10,2,0,2,0.8347682031961121,1.0,0.2
+Frequent,"Beauty, Books -> Home",10,1,0,1,0.900690500612414,1.0,0.1
+Frequent,"Beauty, Clothing -> Books",10,1,0,1,0.9384762110326221,1.0,0.1
+Frequent,"Beauty, Home -> Books",10,1,0,1,0.9041551775697224,1.0,0.1
+Frequent,Books -> Clothing,10,1,0,1,0.9874713646208211,1.0,0.1
+Frequent,Books -> Electronics,10,1,0,1,0.9412044832832305,1.0,0.1
+Frequent,Books -> Home,10,1,0,1,0.961940675881873,1.0,0.1
+Frequent,"Books, Clothing -> Toys",10,1,0,1,0.9033449110999546,1.0,0.1
+Frequent,"Books, Electronics -> Home",10,1,0,1,0.9204642931098818,1.0,0.1
+Frequent,"Books, Home -> Electronics",10,1,0,1,0.9000097468726462,1.0,0.1
+Frequent,"Books, Toys -> Clothing",10,1,0,1,0.9005435953759022,1.0,0.1
+Frequent,"Books, Toys -> Home",10,1,0,1,0.9399039573402772,1.0,0.1
+Frequent,Clothing -> Books,10,1,0,1,0.9874713646208211,1.0,0.1
+Frequent,Clothing -> Home,10,1,0,1,0.9394602366163187,1.0,0.1
+Frequent,Clothing -> Toys,10,1,0,1,0.9295137111968806,1.0,0.1
+Frequent,"Clothing, Electronics -> Books",10,1,0,1,0.9235776402954183,1.0,0.1
+Frequent,"Clothing, Electronics -> Home",10,1,0,1,0.9050288141559679,1.0,0.1
+Frequent,"Clothing, Home -> Books",10,1,0,1,0.9307354535682061,1.0,0.1
+Frequent,Electronics -> Books,10,1,0,1,0.9412044832832306,1.0,0.1
+Frequent,Electronics -> Toys,10,1,0,1,0.9368095270095385,1.0,0.1
+Frequent,"Electronics, Home -> Books",10,1,0,1,0.8853228757185778,1.0,0.1
+Frequent,"Electronics, Home -> Toys",10,1,0,1,0.8859056891106467,1.0,0.1
+Frequent,Home -> Books,10,1,0,1,0.961940675881873,1.0,0.1
+Frequent,Home -> Clothing,10,1,0,1,0.9394602366163187,1.0,0.1
+Frequent,"Home, Toys -> Electronics",10,1,0,1,0.8988486371486859,1.0,0.1
+Frequent,Toys -> Clothing,10,1,0,1,0.9295137111968806,1.0,0.1
+Frequent,Toys -> Electronics,10,1,0,1,0.9368095270095385,1.0,0.1
+Frequent,Beauty -> Books,10,0,0,0,0.9604937554048512,1.0,0.0
+Frequent,Beauty -> Clothing,10,0,0,0,0.9771035939817765,1.0,0.0
+Frequent,Beauty -> Electronics,10,0,0,0,1.006502024856305,1.0,0.0
+Frequent,Beauty -> Home,10,0,0,0,0.9579447581639288,1.0,0.0
+Frequent,Beauty -> Toys,10,0,0,0,0.9842675595326649,1.0,0.0
+Frequent,"Beauty, Books -> Clothing",10,0,0,0,0.9545018879772641,1.0,0.0
+Frequent,"Beauty, Books -> Electronics",10,0,0,0,0.9589349062419222,1.0,0.0
+Frequent,"Beauty, Books -> Toys",10,0,0,0,0.9653726962371467,1.0,0.0
+Frequent,"Beauty, Clothing -> Electronics",10,0,0,0,0.9737184719868942,1.0,0.0
+Frequent,"Beauty, Clothing -> Home",10,0,0,0,0.8957664286774302,1.0,0.0
+Frequent,"Beauty, Clothing -> Toys",10,0,0,0,0.9085462794198262,1.0,0.0
+Frequent,"Beauty, Electronics -> Books",10,0,0,0,0.9150587158431195,1.0,0.0
+Frequent,"Beauty, Electronics -> Clothing",10,0,0,0,0.9455221576887911,1.0,0.0
+Frequent,"Beauty, Electronics -> Home",10,0,0,0,0.959301517885202,1.0,0.0
+Frequent,"Beauty, Electronics -> Toys",10,0,0,0,0.9134041529838995,1.0,0.0
+Frequent,"Beauty, Home -> Clothing",10,0,0,0,0.9141921159899784,1.0,0.0
+Frequent,"Beauty, Home -> Electronics",10,0,0,0,1.0080237820589208,1.0,0.0
+Frequent,"Beauty, Home -> Toys",10,0,0,0,0.95979428555119,1.0,0.0
+Frequent,"Beauty, Toys -> Books",10,0,0,0,0.9431352855538739,1.0,0.0
+Frequent,"Beauty, Toys -> Clothing",10,0,0,0,0.902497152665469,1.0,0.0
+Frequent,"Beauty, Toys -> Electronics",10,0,0,0,0.9342106514473769,1.0,0.0
+Frequent,"Beauty, Toys -> Home",10,0,0,0,0.93363067391338,1.0,0.0
+Frequent,Books -> Beauty,10,0,0,0,0.9604937554048514,1.0,0.0
+Frequent,Books -> Toys,10,0,0,0,0.9897370313223897,1.0,0.0
+Frequent,"Books, Clothing -> Beauty",10,0,0,0,0.9284836842832084,1.0,0.0
+Frequent,"Books, Clothing -> Electronics",10,0,0,0,0.9124919920872564,1.0,0.0
+Frequent,"Books, Electronics -> Beauty",10,0,0,0,0.9785872374822141,1.0,0.0
+Frequent,"Books, Electronics -> Clothing",10,0,0,0,0.957274761867677,1.0,0.0
+Frequent,"Books, Electronics -> Toys",10,0,0,0,0.92061779301562,1.0,0.0
+Frequent,"Books, Home -> Beauty",10,0,0,0,0.8995994427497094,1.0,0.0
+Frequent,"Books, Home -> Toys",10,0,0,0,0.965906325343376,1.0,0.0
+Frequent,"Books, Toys -> Beauty",10,0,0,0,0.9369060649946558,1.0,0.0
+Frequent,Clothing -> Beauty,10,0,0,0,0.9771035939817765,1.0,0.0
+Frequent,Clothing -> Electronics,10,0,0,0,0.97561315748545,1.0,0.0
+Frequent,"Clothing, Electronics -> Beauty",10,0,0,0,0.975307588281356,1.0,0.0
+Frequent,"Clothing, Electronics -> Toys",10,0,0,0,0.8652360386005885,1.0,0.0
+Frequent,"Clothing, Home -> Beauty",10,0,0,0,0.9328969182741723,1.0,0.0
+Frequent,"Clothing, Home -> Electronics",10,0,0,0,0.9397986348422714,1.0,0.0
+Frequent,"Clothing, Toys -> Beauty",10,0,0,0,0.9560693540014672,1.0,0.0
+Frequent,"Clothing, Toys -> Books",10,0,0,0,0.9591610535922099,1.0,0.0
+Frequent,"Clothing, Toys -> Electronics",10,0,0,0,0.9079181714823665,1.0,0.0
+Frequent,Electronics -> Beauty,10,0,0,0,1.006502024856305,1.0,0.0
+Frequent,"Electronics -> Books, Clothing",10,0,0,0,0.9124919920872564,1.0,0.0
+Frequent,Electronics -> Clothing,10,0,0,0,0.97561315748545,1.0,0.0
+Frequent,Electronics -> Home,10,0,0,0,0.9775193098109508,1.0,0.0
+Frequent,"Electronics, Home -> Beauty",10,0,0,0,0.988967284223022,1.0,0.0
+Frequent,"Electronics, Home -> Clothing",10,0,0,0,0.9029451966523258,1.0,0.0
+Frequent,"Electronics, Toys -> Beauty",10,0,0,0,0.9819179670081887,1.0,0.0
+Frequent,"Electronics, Toys -> Books",10,0,0,0,0.9241814174217158,1.0,0.0
+Frequent,"Electronics, Toys -> Clothing",10,0,0,0,0.901240342383457,1.0,0.0
+Frequent,"Electronics, Toys -> Home",10,0,0,0,0.9246133512213017,1.0,0.0
+Frequent,Home -> Beauty,10,0,0,0,0.9579447581639288,1.0,0.0
+Frequent,Home -> Electronics,10,0,0,0,0.9775193098109508,1.0,0.0
+Frequent,Home -> Toys,10,0,0,0,0.9638104526696655,1.0,0.0
+Frequent,"Home, Toys -> Beauty",10,0,0,0,0.9538819188786547,1.0,0.0
+Frequent,"Home, Toys -> Books",10,0,0,0,0.9641048491243543,1.0,0.0
+Frequent,Toys -> Beauty,10,0,0,0,0.9842675595326649,1.0,0.0
+Frequent,Toys -> Books,10,0,0,0,0.9897370313223897,1.0,0.0
+Frequent,Toys -> Home,10,0,0,0,0.9638104526696655,1.0,0.0
+Frequent,"Electronics -> Beauty, Clothing",7,0,0,0,0.9568780817515009,0.7,0.0
+Frequent,"Home -> Books, Clothing",6,2,0,2,0.8449473049582211,0.6,0.3333333333333333
+Frequent,"Beauty -> Books, Clothing",6,0,0,0,0.8917745013645882,0.6,0.0
+Frequent,"Beauty -> Clothing, Electronics",6,0,0,0,0.956411801599644,0.6,0.0
+Frequent,"Books -> Beauty, Clothing",5,1,0,1,0.894689568517555,0.5,0.2
+Frequent,"Toys -> Books, Clothing",5,1,0,1,0.8792816874727963,0.5,0.2
+Frequent,"Books -> Clothing, Electronics",4,1,0,1,0.8985422231276152,0.4,0.25
+Frequent,"Books -> Clothing, Home",4,1,0,1,0.8599389192265106,0.4,0.25
+Frequent,"Toys -> Books, Home",4,0,0,0,0.9480748167787182,0.4,0.0
+Frequent,"Clothing -> Books, Home",3,2,0,2,0.8121684840927502,0.3,0.6666666666666666
+Frequent,"Toys -> Clothing, Home",3,1,0,1,0.7923754757356316,0.3,0.3333333333333333
+Frequent,"Beauty -> Clothing, Toys",3,0,0,0,0.9294737986518808,0.3,0.0
+Frequent,"Clothing -> Beauty, Books",3,0,0,0,0.8998094351397862,0.3,0.0
+Frequent,"Clothing -> Books, Electronics",3,0,0,0,0.9310050295717037,0.3,0.0
+Frequent,"Electronics -> Beauty, Books",3,0,0,0,0.9385869404135249,0.3,0.0
+Frequent,"Home -> Clothing, Toys",2,2,0,2,0.7354710820895523,0.2,1.0
+Frequent,"Home -> Books, Toys",2,1,0,1,0.8461654589371981,0.2,0.5
+Frequent,"Beauty -> Books, Electronics",2,0,0,0,0.9189661911276139,0.2,0.0
+Frequent,"Beauty -> Home, Toys",2,0,0,0,0.9477794519052299,0.2,0.0
+Frequent,"Clothing -> Beauty, Electronics",2,0,0,0,0.912921489619647,0.2,0.0
+Frequent,"Electronics -> Books, Home",2,0,0,0,0.8776290014333493,0.2,0.0
+Frequent,"Toys -> Beauty, Clothing",2,0,0,0,0.8501868114087345,0.2,0.0
+Frequent,"Toys -> Beauty, Home",2,0,0,0,0.912697963800905,0.2,0.0
+Frequent,"Clothing -> Home, Toys",1,1,0,1,0.7186021113942482,0.1,1.0
+Frequent,"Beauty -> Books, Home",1,0,0,0,0.8773333333333334,0.1,0.0
+Frequent,"Beauty -> Clothing, Home",1,0,0,0,0.9476422764227642,0.1,0.0
+Frequent,"Books -> Home, Toys",1,0,0,0,0.9119402985074627,0.1,0.0
+Frequent,"Electronics -> Beauty, Home",1,0,0,0,0.9929577464788732,0.1,0.0
+Frequent,"Electronics -> Beauty, Toys",1,0,0,0,0.8718653383716936,0.1,0.0
+Frequent,"Electronics -> Clothing, Home",1,0,0,0,0.9170731707317074,0.1,0.0
+Frequent,"Home -> Beauty, Clothing",1,0,0,0,0.831313462168359,0.1,0.0
+Frequent,"Home -> Beauty, Toys",1,0,0,0,0.8718653383716936,0.1,0.0
+Frequent,"Toys -> Beauty, Electronics",1,0,0,0,0.8679890560875513,0.1,0.0
+Moderate-frequency,Clothing -> Home,10,0,0,0,0.9611277137279668,1.0,0.0
+Moderate-frequency,Books -> Home,9,4,0,4,0.8654693597945933,0.9,0.4444444444444444
+Moderate-frequency,Beauty -> Toys,9,1,0,1,0.9214712979164944,0.9,0.1111111111111111
+Moderate-frequency,Toys -> Electronics,9,1,0,1,0.9014382456328044,0.9,0.1111111111111111
+Moderate-frequency,Electronics -> Home,8,6,0,6,0.8531554593476822,0.8,0.75
+Moderate-frequency,Books -> Electronics,8,5,0,5,0.838180003192332,0.8,0.625
+Moderate-frequency,Beauty -> Home,8,3,0,3,0.8918444381718413,0.8,0.375
+Moderate-frequency,Toys -> Home,7,4,0,4,0.865474071321777,0.7,0.5714285714285714
+Moderate-frequency,Clothing -> Toys,7,3,0,3,0.8461055699695007,0.7,0.42857142857142855
+Moderate-frequency,Electronics -> Toys,7,1,0,1,0.8942180511937952,0.7,0.14285714285714285
+Moderate-frequency,Clothing -> Books,7,0,0,0,0.923614134115404,0.7,0.0
+Moderate-frequency,Electronics -> Books,6,5,0,5,0.8228947434777844,0.6,0.8333333333333334
+Moderate-frequency,Home -> Electronics,6,5,0,5,0.845188360189432,0.6,0.8333333333333334
+Moderate-frequency,Beauty -> Books,5,4,0,4,0.8186414064253732,0.5,0.8
+Moderate-frequency,Home -> Books,5,3,0,3,0.843819871210304,0.5,0.6
+Moderate-frequency,Beauty -> Electronics,5,2,0,2,0.8672020511120234,0.5,0.4
+Moderate-frequency,Toys -> Beauty,5,1,0,1,0.8959857329199064,0.5,0.2
+Moderate-frequency,Clothing -> Electronics,4,3,0,3,0.8388611708350944,0.4,0.75
+Moderate-frequency,Home -> Toys,4,3,0,3,0.8440378443117417,0.4,0.75
+Moderate-frequency,"Clothing, Electronics -> Toys",3,2,0,2,0.6851351193041006,0.3,0.6666666666666666
+Moderate-frequency,"Beauty, Electronics -> Toys",3,1,0,1,0.7823822988612309,0.3,0.3333333333333333
+Moderate-frequency,"Clothing, Toys -> Home",3,1,0,1,0.7908855271983217,0.3,0.3333333333333333
+Moderate-frequency,Home -> Beauty,3,0,0,0,0.9100357783659012,0.3,0.0
+Moderate-frequency,Home -> Clothing,3,0,0,0,0.9173005109569615,0.3,0.0
+Moderate-frequency,Books -> Beauty,2,2,0,2,0.8078588542252493,0.2,1.0
+Moderate-frequency,"Books, Clothing -> Home",2,2,0,2,0.6727902807167501,0.2,1.0
+Moderate-frequency,"Clothing, Home -> Toys",2,2,0,2,0.6525621742950054,0.2,1.0
+Moderate-frequency,Books -> Toys,2,1,0,1,0.8650501542849249,0.2,0.5
+Moderate-frequency,Electronics -> Beauty,2,1,0,1,0.8463974029388119,0.2,0.5
+Moderate-frequency,Clothing -> Beauty,2,0,0,0,0.907530208120137,0.2,0.0
+Moderate-frequency,"Beauty, Books -> Electronics",1,1,0,1,0.4298887122416534,0.1,1.0
+Moderate-frequency,"Beauty, Clothing -> Toys",1,1,0,1,0.6379210220673636,0.1,1.0
+Moderate-frequency,"Beauty, Electronics -> Books",1,1,0,1,0.4273563218390805,0.1,1.0
+Moderate-frequency,"Beauty, Toys -> Electronics",1,1,0,1,0.6958823529411764,0.1,1.0
+Moderate-frequency,"Books, Toys -> Home",1,1,0,1,0.5852813852813853,0.1,1.0
+Moderate-frequency,"Clothing, Electronics -> Home",1,1,0,1,0.6550387596899224,0.1,1.0
+Moderate-frequency,"Clothing, Toys -> Electronics",1,1,0,1,0.60109439124487,0.1,1.0
+Moderate-frequency,"Electronics, Toys -> Beauty",1,1,0,1,0.6679841897233202,0.1,1.0
+Moderate-frequency,"Home, Toys -> Clothing",1,1,0,1,0.6679841897233202,0.1,1.0
+Moderate-frequency,Toys -> Books,1,1,0,1,0.7998647734956051,0.1,1.0
+Moderate-frequency,Toys -> Clothing,1,1,0,1,0.7679764768778401,0.1,1.0
+Moderate-frequency,"Beauty, Clothing -> Home",1,0,0,0,0.8187984496124031,0.1,0.0
+Very frequent,Beauty -> Books,10,0,0,0,0.9969711290599758,1.0,0.0
+Very frequent,"Beauty -> Books, Clothing",10,0,0,0,0.9932649379668022,1.0,0.0
+Very frequent,"Beauty -> Books, Electronics",10,0,0,0,1.0060012595574979,1.0,0.0
+Very frequent,"Beauty -> Books, Home",10,0,0,0,1.0086102475172762,1.0,0.0
+Very frequent,"Beauty -> Books, Toys",10,0,0,0,0.993036303318085,1.0,0.0
+Very frequent,Beauty -> Clothing,10,0,0,0,0.9965548937252624,1.0,0.0
+Very frequent,"Beauty -> Clothing, Electronics",10,0,0,0,1.0048024582206503,1.0,0.0
+Very frequent,"Beauty -> Clothing, Home",10,0,0,0,1.0079488597151642,1.0,0.0
+Very frequent,"Beauty -> Clothing, Toys",10,0,0,0,0.9924297011468065,1.0,0.0
+Very frequent,Beauty -> Electronics,10,0,0,0,1.0088034468026197,1.0,0.0
+Very frequent,"Beauty -> Electronics, Home",10,0,0,0,1.0071148802363357,1.0,0.0
+Very frequent,"Beauty -> Electronics, Toys",10,0,0,0,1.0052931370463063,1.0,0.0
+Very frequent,Beauty -> Home,10,0,0,0,1.0110343152699013,1.0,0.0
+Very frequent,"Beauty -> Home, Toys",10,0,0,0,1.0079418612263602,1.0,0.0
+Very frequent,Beauty -> Toys,10,0,0,0,0.996435199108285,1.0,0.0
+Very frequent,"Beauty, Books -> Clothing",10,0,0,0,0.9931708004634517,1.0,0.0
+Very frequent,"Beauty, Books -> Electronics",10,0,0,0,1.0038351889131663,1.0,0.0
+Very frequent,"Beauty, Books -> Home",10,0,0,0,1.0098828550151802,1.0,0.0
+Very frequent,"Beauty, Books -> Toys",10,0,0,0,0.9921908926900656,1.0,0.0
+Very frequent,"Beauty, Clothing -> Books",10,0,0,0,0.9935799392793723,1.0,0.0
+Very frequent,"Beauty, Clothing -> Electronics",10,0,0,0,1.0037869197988527,1.0,0.0
+Very frequent,"Beauty, Clothing -> Home",10,0,0,0,1.0183920925089402,1.0,0.0
+Very frequent,"Beauty, Clothing -> Toys",10,0,0,0,0.9909890450208266,1.0,0.0
+Very frequent,"Beauty, Electronics -> Books",10,0,0,0,0.9921076858670134,1.0,0.0
+Very frequent,"Beauty, Electronics -> Clothing",10,0,0,0,0.9915533056394352,1.0,0.0
+Very frequent,"Beauty, Electronics -> Home",10,0,0,0,1.0091713917121525,1.0,0.0
+Very frequent,"Beauty, Electronics -> Toys",10,0,0,0,0.9894110975582968,1.0,0.0
+Very frequent,"Beauty, Home -> Books",10,0,0,0,0.995821160565962,1.0,0.0
+Very frequent,"Beauty, Home -> Clothing",10,0,0,0,1.0038707737992945,1.0,0.0
+Very frequent,"Beauty, Home -> Electronics",10,0,0,0,1.0069412691252246,1.0,0.0
+Very frequent,"Beauty, Home -> Toys",10,0,0,0,0.9939733336265709,1.0,0.0
+Very frequent,"Beauty, Toys -> Books",10,0,0,0,0.9927206851119894,1.0,0.0
+Very frequent,"Beauty, Toys -> Clothing",10,0,0,0,0.9911236785557438,1.0,0.0
+Very frequent,"Beauty, Toys -> Electronics",10,0,0,0,1.001629974467876,1.0,0.0
+Very frequent,"Beauty, Toys -> Home",10,0,0,0,1.0085709580274798,1.0,0.0
+Very frequent,Books -> Beauty,10,0,0,0,0.996971129059976,1.0,0.0
+Very frequent,"Books -> Beauty, Clothing",10,0,0,0,0.9935799392793723,1.0,0.0
+Very frequent,"Books -> Beauty, Electronics",10,0,0,0,0.9921076858670134,1.0,0.0
+Very frequent,"Books -> Beauty, Home",10,0,0,0,0.995821160565962,1.0,0.0
+Very frequent,"Books -> Beauty, Toys",10,0,0,0,0.9927206851119894,1.0,0.0
+Very frequent,Books -> Clothing,10,0,0,0,0.9968629039517509,1.0,0.0
+Very frequent,"Books -> Clothing, Electronics",10,0,0,0,0.9911962626966109,1.0,0.0
+Very frequent,"Books -> Clothing, Home",10,0,0,0,0.995314814360183,1.0,0.0
+Very frequent,"Books -> Clothing, Toys",10,0,0,0,0.9923932855855053,1.0,0.0
+Very frequent,Books -> Electronics,10,0,0,0,0.994833018273472,1.0,0.0
+Very frequent,"Books -> Electronics, Home",10,0,0,0,0.9936157415363465,1.0,0.0
+Very frequent,"Books -> Electronics, Toys",10,0,0,0,0.9898972409035792,1.0,0.0
+Very frequent,Books -> Home,10,0,0,0,0.9981884057971016,1.0,0.0
+Very frequent,"Books -> Home, Toys",10,0,0,0,0.9939535102578582,1.0,0.0
+Very frequent,Books -> Toys,10,0,0,0,0.9961161711634301,1.0,0.0
+Very frequent,"Books, Clothing -> Beauty",10,0,0,0,0.9932649379668022,1.0,0.0
+Very frequent,"Books, Clothing -> Electronics",10,0,0,0,0.9898659360709157,1.0,0.0
+Very frequent,"Books, Clothing -> Home",10,0,0,0,1.0054728182445574,1.0,0.0
+Very frequent,"Books, Clothing -> Toys",10,0,0,0,0.9906420065614989,1.0,0.0
+Very frequent,"Books, Electronics -> Beauty",10,0,0,0,1.0060012595574979,1.0,0.0
+Very frequent,"Books, Electronics -> Clothing",10,0,0,0,0.9919138702911996,1.0,0.0
+Very frequent,"Books, Electronics -> Home",10,0,0,0,1.0096402307915777,1.0,0.0
+Very frequent,"Books, Electronics -> Toys",10,0,0,0,0.9879471628276727,1.0,0.0
+Very frequent,"Books, Home -> Beauty",10,0,0,0,1.0086102475172762,1.0,0.0
+Very frequent,"Books, Home -> Clothing",10,0,0,0,1.0040902032749859,1.0,0.0
+Very frequent,"Books, Home -> Electronics",10,0,0,0,1.0061863018177999,1.0,0.0
+Very frequent,"Books, Home -> Toys",10,0,0,0,0.992806084344042,1.0,0.0
+Very frequent,"Books, Toys -> Beauty",10,0,0,0,0.993036303318085,1.0,0.0
+Very frequent,"Books, Toys -> Clothing",10,0,0,0,0.991401173446981,1.0,0.0
+Very frequent,"Books, Toys -> Electronics",10,0,0,0,0.9866978632190115,1.0,0.0
+Very frequent,"Books, Toys -> Home",10,0,0,0,0.9948636803492663,1.0,0.0
+Very frequent,Clothing -> Beauty,10,0,0,0,0.9965548937252624,1.0,0.0
+Very frequent,"Clothing -> Beauty, Books",10,0,0,0,0.9931708004634517,1.0,0.0
+Very frequent,"Clothing -> Beauty, Electronics",10,0,0,0,0.991553305639435,1.0,0.0
+Very frequent,"Clothing -> Beauty, Home",10,0,0,0,1.0038707737992945,1.0,0.0
+Very frequent,"Clothing -> Beauty, Toys",10,0,0,0,0.9911236785557438,1.0,0.0
+Very frequent,Clothing -> Books,10,0,0,0,0.9968629039517507,1.0,0.0
+Very frequent,"Clothing -> Books, Electronics",10,0,0,0,0.9919138702911996,1.0,0.0
+Very frequent,"Clothing -> Books, Home",10,0,0,0,1.0040902032749859,1.0,0.0
+Very frequent,"Clothing -> Books, Toys",10,0,0,0,0.9914011734469808,1.0,0.0
+Very frequent,Clothing -> Electronics,10,0,0,0,0.9955350280757889,1.0,0.0
+Very frequent,"Clothing -> Electronics, Home",10,0,0,0,1.003028461771373,1.0,0.0
+Very frequent,"Clothing -> Electronics, Toys",10,0,0,0,0.9898829446425991,1.0,0.0
+Very frequent,Clothing -> Home,10,0,0,0,1.0070233585858586,1.0,0.0
+Very frequent,"Clothing -> Home, Toys",10,0,0,0,1.0025298215751903,1.0,0.0
+Very frequent,Clothing -> Toys,10,0,0,0,0.9951089513825808,1.0,0.0
+Very frequent,"Clothing, Electronics -> Beauty",10,0,0,0,1.0048024582206505,1.0,0.0
+Very frequent,"Clothing, Electronics -> Books",10,0,0,0,0.9911962626966109,1.0,0.0
+Very frequent,"Clothing, Electronics -> Home",10,0,0,0,1.0184288537549409,1.0,0.0
+Very frequent,"Clothing, Electronics -> Toys",10,0,0,0,0.987183187712364,1.0,0.0
+Very frequent,"Clothing, Home -> Beauty",10,0,0,0,1.0079488597151642,1.0,0.0
+Very frequent,"Clothing, Home -> Books",10,0,0,0,0.995314814360183,1.0,0.0
+Very frequent,"Clothing, Home -> Electronics",10,0,0,0,1.0069640504423112,1.0,0.0
+Very frequent,"Clothing, Home -> Toys",10,0,0,0,0.9926435355103834,1.0,0.0
+Very frequent,"Clothing, Toys -> Beauty",10,0,0,0,0.9924297011468065,1.0,0.0
+Very frequent,"Clothing, Toys -> Books",10,0,0,0,0.9923932855855053,1.0,0.0
+Very frequent,"Clothing, Toys -> Electronics",10,0,0,0,0.9876051087864589,1.0,0.0
+Very frequent,"Clothing, Toys -> Home",10,0,0,0,1.0045302598971078,1.0,0.0
+Very frequent,Electronics -> Beauty,10,0,0,0,1.0088034468026197,1.0,0.0
+Very frequent,"Electronics -> Beauty, Books",10,0,0,0,1.003835188913166,1.0,0.0
+Very frequent,"Electronics -> Beauty, Clothing",10,0,0,0,1.0037869197988527,1.0,0.0
+Very frequent,"Electronics -> Beauty, Home",10,0,0,0,1.0069412691252246,1.0,0.0
+Very frequent,"Electronics -> Beauty, Toys",10,0,0,0,1.001629974467876,1.0,0.0
+Very frequent,Electronics -> Books,10,0,0,0,0.9948330182734718,1.0,0.0
+Very frequent,"Electronics -> Books, Clothing",10,0,0,0,0.9898659360709157,1.0,0.0
+Very frequent,"Electronics -> Books, Home",10,0,0,0,1.0061863018177999,1.0,0.0
+Very frequent,"Electronics -> Books, Toys",10,0,0,0,0.9866978632190117,1.0,0.0
+Very frequent,Electronics -> Clothing,10,0,0,0,0.9955350280757889,1.0,0.0
+Very frequent,"Electronics -> Clothing, Home",10,0,0,0,1.0069640504423112,1.0,0.0
+Very frequent,"Electronics -> Clothing, Toys",10,0,0,0,0.9876051087864589,1.0,0.0
+Very frequent,Electronics -> Home,10,0,0,0,1.0108607041587903,1.0,0.0
+Very frequent,"Electronics -> Home, Toys",10,0,0,0,1.0040045165399607,1.0,0.0
+Very frequent,Electronics -> Toys,10,0,0,0,0.9928560474785664,1.0,0.0
+Very frequent,"Electronics, Home -> Beauty",10,0,0,0,1.0071148802363359,1.0,0.0
+Very frequent,"Electronics, Home -> Books",10,0,0,0,0.9936157415363465,1.0,0.0
+Very frequent,"Electronics, Home -> Clothing",10,0,0,0,1.003028461771373,1.0,0.0
+Very frequent,"Electronics, Home -> Toys",10,0,0,0,0.9903261278733868,1.0,0.0
+Very frequent,"Electronics, Toys -> Beauty",10,0,0,0,1.0052931370463063,1.0,0.0
+Very frequent,"Electronics, Toys -> Books",10,0,0,0,0.9898972409035792,1.0,0.0
+Very frequent,"Electronics, Toys -> Clothing",10,0,0,0,0.9898829446425991,1.0,0.0
+Very frequent,"Electronics, Toys -> Home",10,0,0,0,1.008325883054144,1.0,0.0
+Very frequent,Home -> Beauty,10,0,0,0,1.0110343152699013,1.0,0.0
+Very frequent,"Home -> Beauty, Books",10,0,0,0,1.0098828550151802,1.0,0.0
+Very frequent,"Home -> Beauty, Clothing",10,0,0,0,1.0183920925089402,1.0,0.0
+Very frequent,"Home -> Beauty, Electronics",10,0,0,0,1.0091713917121525,1.0,0.0
+Very frequent,"Home -> Beauty, Toys",10,0,0,0,1.0085709580274798,1.0,0.0
+Very frequent,Home -> Books,10,0,0,0,0.9981884057971013,1.0,0.0
+Very frequent,"Home -> Books, Clothing",10,0,0,0,1.0054728182445571,1.0,0.0
+Very frequent,"Home -> Books, Electronics",10,0,0,0,1.0096402307915777,1.0,0.0
+Very frequent,"Home -> Books, Toys",10,0,0,0,0.9948636803492663,1.0,0.0
+Very frequent,Home -> Clothing,10,0,0,0,1.0070233585858586,1.0,0.0
+Very frequent,"Home -> Clothing, Electronics",10,0,0,0,1.0184288537549406,1.0,0.0
+Very frequent,"Home -> Clothing, Toys",10,0,0,0,1.0045302598971078,1.0,0.0
+Very frequent,Home -> Electronics,10,0,0,0,1.0108607041587903,1.0,0.0
+Very frequent,"Home -> Electronics, Toys",10,0,0,0,1.008325883054144,1.0,0.0
+Very frequent,Home -> Toys,10,0,0,0,0.9970356327929579,1.0,0.0
+Very frequent,"Home, Toys -> Beauty",10,0,0,0,1.0079418612263602,1.0,0.0
+Very frequent,"Home, Toys -> Books",10,0,0,0,0.9939535102578582,1.0,0.0
+Very frequent,"Home, Toys -> Clothing",10,0,0,0,1.0025298215751903,1.0,0.0
+Very frequent,"Home, Toys -> Electronics",10,0,0,0,1.0040045165399607,1.0,0.0
+Very frequent,Toys -> Beauty,10,0,0,0,0.9964351991082852,1.0,0.0
+Very frequent,"Toys -> Beauty, Books",10,0,0,0,0.9921908926900656,1.0,0.0
+Very frequent,"Toys -> Beauty, Clothing",10,0,0,0,0.9909890450208266,1.0,0.0
+Very frequent,"Toys -> Beauty, Electronics",10,0,0,0,0.9894110975582968,1.0,0.0
+Very frequent,"Toys -> Beauty, Home",10,0,0,0,0.9939733336265709,1.0,0.0
+Very frequent,Toys -> Books,10,0,0,0,0.9961161711634301,1.0,0.0
+Very frequent,"Toys -> Books, Clothing",10,0,0,0,0.9906420065614989,1.0,0.0
+Very frequent,"Toys -> Books, Electronics",10,0,0,0,0.9879471628276727,1.0,0.0
+Very frequent,"Toys -> Books, Home",10,0,0,0,0.992806084344042,1.0,0.0
+Very frequent,Toys -> Clothing,10,0,0,0,0.9951089513825808,1.0,0.0
+Very frequent,"Toys -> Clothing, Electronics",10,0,0,0,0.9871831877123638,1.0,0.0
+Very frequent,"Toys -> Clothing, Home",10,0,0,0,0.9926435355103834,1.0,0.0
+Very frequent,Toys -> Electronics,10,0,0,0,0.9928560474785664,1.0,0.0
+Very frequent,"Toys -> Electronics, Home",10,0,0,0,0.9903261278733868,1.0,0.0
+Very frequent,Toys -> Home,10,0,0,0,0.9970356327929579,1.0,0.0

@@ -1,0 +1,59 @@
+CUSTOMER-LEVEL CATEGORY ASSOCIATION ANALYSIS
+=============================================
+
+Methodology
+-----------
+Unit of analysis:
+    One customer, represented by the distinct categories
+    purchased across their observed orders.
+
+This is customer-level cross-purchase analysis.
+It is NOT conventional order-level Market Basket Analysis.
+Each source order contains one product, so same-order
+product co-occurrence cannot be evaluated.
+
+Customer segmentation:
+    One-time: 1 order
+    Low-frequency: 2-3 orders
+    Moderate-frequency: 4-5 orders
+    Frequent: 6-10 orders
+    Very frequent: 11 or more orders
+
+Independent validation:
+    Customer-level random train/test split within each segment.
+    Training proportion: 70%
+    Testing proportion: 30%
+    Primary random seed: 42
+
+Mining parameters:
+    Minimum support: 0.05
+    Minimum confidence: 0.5
+    Maximum itemset length: 3
+
+Statistical validation:
+    Chi-square test or Fisher exact test, depending on
+    expected contingency-table frequencies.
+    Benjamini-Hochberg FDR correction within each segment's
+    testable rule family.
+    Significance threshold: 0.05
+
+Stability analysis:
+    Repeated random seeds: [42, 43, 44, 45, 46, 47, 48, 49, 50, 51]
+    These repeated splits reuse many customers and are
+    sensitivity analyses, not independent experiments.
+
+Interpretation and limitations
+-------------------------------
+1. Association does not establish causation.
+2. Rules are evaluated on customers not used to mine them
+   within each individual split.
+3. Frequency groups are defined using full observed order
+   histories before customer-level splitting.
+4. Customers with more orders have more opportunities to
+   purchase additional categories. Stratification reduces
+   but does not eliminate exposure-related bias.
+5. Small segments, especially very frequent customers,
+   can produce unstable estimates and untestable rules.
+6. Positive lift indicates co-occurrence above independence;
+   negative lift indicates co-occurrence below independence.
+7. Repeated split results are not independent replications.

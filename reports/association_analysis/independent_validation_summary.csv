@@ -1,0 +1,6 @@
+segment,training_customers,testing_customers,discovered_rules,testable_rules,significant_rules_fdr,significant_positive_rules,significant_negative_rules,median_test_lift
+One-time,396,170,0,0,0,0,0,
+Low-frequency,833,358,0,0,0,0,0,
+Moderate-frequency,393,169,15,15,6,0,6,0.8807069219440352
+Frequent,217,94,95,95,0,0,0,0.9494949494949495
+Very frequent,58,25,150,120,0,0,0,0.9943181818181819
