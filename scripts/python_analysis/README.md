@@ -1,70 +1,84 @@
-# Python Analysis Deliverable — BIDM Project
+﻿# Python Analysis Pipeline
 
-هذا الجزء يطبق المطلوب في **Stage 4: Python Data Analysis** ويجهز البيانات لـ **Stage 5: Data Mining**. المصدر الأساسي في التشغيل هو قاعدة البيانات `NEW_DWH` على SQL Server وStar Schema داخل schema `dw`؛ وملف Excel أصبح خيار اختبار احتياطي فقط.
+This directory contains the Python analysis pipeline for processing e-commerce order data and generating analytical outputs.
 
-## ماذا ينفذ الكود؟
+## Files
 
-- التحقق من جودة البيانات: القيم المفقودة، التكرار، صحة التواريخ، القيم غير الموجبة، وصحة معادلة `sales = price × quantity`.
-- EDA: الإحصاءات الوصفية، التوزيعات، الفئات، الاتجاهات الشهرية، الارتباطات، القيم الشاذة، والعلاقات بين المتغيرات.
-- Statistical Analysis:
-  - Spearman correlation للمتغيرات الرقمية.
-  - Kruskal–Wallis لمقارنة المبيعات بين الفئات والقنوات والشرائح والأجهزة.
-  - Chi-square independence مع Cramér's V لدراسة ارتباط المتغيرات التصنيفية بحالة التوصيل.
-- Feature Engineering على مستوى الطلب:
-  - `shipping_days`, `order_year`, `order_month`, `order_quarter`, `order_week`, `order_day`, `order_day_name`, `is_weekend`.
-  - `price_band`, `quantity_band`, `is_high_value_order`.
-- Feature Engineering على مستوى العميل بأسلوب RFM:
-  - Recency, frequency, monetary value، متوسط قيمة الطلب، إجمالي الكمية، معدل الإرجاع، معدل التسليم، وتنوع الفئات والقنوات والأجهزة.
-- إخراج جداول CSV وملف Excel ورسومات PNG.
+| File | Purpose |
+|---|---|
+| `analysis_pipeline.py` | Main analysis pipeline. |
+| `requirements.txt` | Pipeline dependencies. |
 
-## التشغيل
+## Installation
 
-من داخل مجلد المشروع، وبعد التأكد أن SQL Server يعمل وأن قاعدة `NEW_DWH` تم Restore لها:
+From the repository root:
 
-```bash
-pip install -r python_analysis/requirements.txt
-python python_analysis/analysis_pipeline.py --source sqlserver
+```powershell
+pip install -r scripts/python_analysis/requirements.txt
 ```
 
-إذا كان اسم الـ ODBC Driver مختلفًا:
+## Data Sources
 
-```bash
-python python_analysis/analysis_pipeline.py --source sqlserver \\
-  --driver "ODBC Driver 18 for SQL Server"
+The pipeline supports two input sources:
+
+### Excel (Default)
+
+- Source: `data/raw/orders_dataset.xlsx`
+- Worksheet: `cleaned_orders`
+
+Run the pipeline:
+
+```powershell
+python scripts/python_analysis/analysis_pipeline.py
 ```
 
-للاختبار من Excel فقط:
+### SQL Server (Optional)
 
-```bash
-python python_analysis/analysis_pipeline.py --source excel \\
-  --input Data/Source/orders_dataset.xlsx \\
-  --output Output/python_analysis
+The pipeline can alternatively load data from the `NEW_DWH` SQL Server database.
+
+```powershell
+python scripts/python_analysis/analysis_pipeline.py --source sqlserver
 ```
 
-## أهم المخرجات
+Default connection settings:
+- Server: `localhost\SQLEXPRESS`
+- Database: `NEW_DWH`
+- ODBC driver: `ODBC Driver 17 for SQL Server`
 
-- `order_features.csv`: بيانات الطلبات بعد تجهيز الـ features.
-- `customer_features_rfm.csv`: جدول العميل الجاهز للـ clustering/segmentation.
-- `statistical_numeric_tests.csv` و`statistical_categorical_tests.csv`: نتائج الاختبارات الإحصائية.
-- `python_analysis_tables.xlsx`: الجداول الأساسية في ملف واحد.
-- `eda_overview.png`, `monthly_sales_trend.png`, `category_segment_heatmap.png`: رسومات EDA.
-- `quality_checks.csv` و`run_summary.json`: ملخص الجودة والتنفيذ.
+SQL Server mode requires the relevant fact and dimension tables to exist and be populated.
 
-## ملاحظات مهمة للتسليم
+## Analysis
 
-- في التسليم الرسمي، الكود يقرأ من `dw.Fact_Sales` ويعمل joins مع جداول الأبعاد الستة المطلوبة؛ لا يستخدم Excel إلا عند اختيار `--source excel` صراحةً.
-- `shipping_days` يتم اشتقاقه من `shipping_date - order_date`، وهو متوافق مع `Fact_Sales` في الـ Data Warehouse.
-- `zip` يعامل كمعرّف جغرافي نصي وليس متغيرًا رقميًا مستمرًا.
-- Features الخاصة بالعميل مناسبة للـ clustering. عند بناء نموذج تنبؤي لاحقًا، يجب تحديد target واضح وعمل train/test split قبل أي تعلم لتجنب data leakage.
-- يلزم تثبيت Microsoft ODBC Driver for SQL Server على جهاز Windows. الإعداد الافتراضي يستخدم Windows Authentication (`Trusted_Connection=yes`) مع `localhost\\SQLEXPRESS` و`NEW_DWH`. لا تضعي كلمة المرور داخل الكود؛ لحساب SQL يمكن تمرير `--sql-user` و`--sql-password` أثناء التشغيل.
+The pipeline performs:
+- Data quality checks and validation.
+- Order feature engineering and customer RFM-style feature generation.
+- Numeric and categorical descriptive summaries.
+- IQR-based outlier analysis.
+- Spearman correlation analysis.
+- Kruskal-Wallis tests for numeric comparisons.
+- Chi-square tests for categorical associations.
+- Monthly, category, channel, and state aggregations.
 
-## نتيجة الاختبار على الملفات المرفقة
+## Output
 
-تم تشغيل السكربت على 10,000 سجل بنجاح، وكانت ملخصات التنفيذ:
+By default, results are saved to:
 
-- 2,713 عميلًا.
-- 999 منتجًا.
-- إجمالي المبيعات: `5,334,932.86`.
-- متوسط قيمة الطلب: `533.49`.
-- متوسط أيام الشحن: `4.01`.
-- جميع فحوص الجودة الأساسية ناجحة.
+`reports/python_analysis/`
+
+Generated outputs include:
+- Order and customer feature CSV files.
+- Data quality and descriptive summary CSV files.
+- Outlier, correlation, and statistical test results.
+- Aggregation CSV files.
+- `python_analysis_tables.xlsx`
+- Analysis visualization PNG files.
+- `run_summary.json`
+
+The output directory is created automatically when needed.
+
+## Execution Notes
+
+- Run commands from the repository root.
+- Excel is the default source; SQL Server is optional.
+- SQL Server mode requires a compatible ODBC driver and database access.
+- Review generated results before interpreting them.

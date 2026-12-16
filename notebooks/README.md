@@ -1,14 +1,26 @@
-# Notebooks
+﻿# Notebooks
 
-Use notebooks for exploratory work, model experiments, and documented analytical walkthroughs.
+This directory contains the Jupyter notebook used for the project data profiling workflow.
 
-Naming convention:
-- `01_source_profiling.ipynb`
-- `02_data_quality_assessment.ipynb`
-- `03_exploratory_analysis.ipynb`
-- `04_customer_segmentation.ipynb`
-- `05_product_association_analysis.ipynb`
-- `06_sales_forecasting.ipynb`
-- `07_return_analysis.ipynb` (only if the labels and grain are suitable)
+## Available Notebook
 
-Keep reusable production logic in `src/`, not duplicated across notebooks. Clear notebook outputs containing sensitive or bulky data before committing.
+| Notebook | Purpose |
+|---|---|
+| `01_ETL_Data_Profiling.ipynb` | Notebook-based walkthrough of the ETL and data profiling workflow. |
+
+## Related Files
+
+- `scripts/etl_data_profiling.py` — Python implementation of the workflow.
+- `reports/01_ETL_Data_Profiling.html` — HTML export of the notebook.
+
+## Execution
+
+From the repository root, launch Jupyter:
+
+```powershell
+jupyter notebook
+```
+
+Open `01_ETL_Data_Profiling.ipynb` from the notebook interface.
+
+Keep reusable workflow logic in the corresponding Python script. Avoid committing temporary outputs or sensitive data.

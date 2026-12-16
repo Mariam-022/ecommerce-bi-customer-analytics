@@ -1,5 +1,20 @@
-# Power BI
+﻿# Power BI Dashboard
 
-Store the approved `.pbix` deliverable here only if repository size and data licensing permit. Otherwise document the controlled delivery location and keep source queries, model documentation, and screenshots where appropriate.
+The Power BI project file is stored in the repository's root-level `Power Bi/` directory.
 
-Connect to the approved warehouse model. Keep KPI definitions consistent with Python and SQL.
+## Project File
+
+[Open the Power BI project](../../Power%20Bi/ProjectPowerbi.pbix)
+
+## Contents
+
+The Power BI project contains the dashboard pages and visualizations for exploring the e-commerce analytics results.
+
+## Requirements
+
+- Microsoft Power BI Desktop to open and interact with the `.pbix` file.
+- Access to the required data source if refreshing the model is needed.
+
+## Notes
+
+This directory contains documentation only. The actual Power BI project file is stored under `Power Bi/`.

@@ -1,197 +1,340 @@
-# E-Commerce Business Intelligence & Customer Analytics
+# E-Commerce BI & Customer Analytics
 
-A modular analytics platform for transforming e-commerce operational data into trusted business intelligence, customer insights, and decision-support outputs.
+An end-to-end Business Intelligence and Customer Analytics project built using a synthetic e-commerce dataset. The project integrates data preparation, exploratory data analysis, customer segmentation, association analysis, SQL Server OLAP queries, and interactive dashboards to generate meaningful business insights.
 
-## Overview
+## Business Questions
 
-This repository contains the data engineering, analytical, data mining, and reporting components for an e-commerce analytics solution. It is organized around reusable business capabilities rather than academic submission stages.
+This project explores the following business questions:
 
-The solution is designed to support:
-- Reliable data ingestion, validation, and transformation.
-- Analytical storage using a dimensional data warehouse.
-- OLAP analysis and multidimensional business exploration.
-- Exploratory and statistical analysis in Python.
-- Customer segmentation, product association analysis, and sales forecasting.
-- Interactive reporting through Streamlit/Plotly and Power BI.
-- Evidence-based business insights and recommendations.
+- How do sales performance and revenue trends change over time?
+- Which product categories and sales channels contribute most to revenue?
+- What patterns can be identified in customer purchasing behavior?
+- Can customers be grouped into meaningful behavioral segments?
+- Are there statistically significant relationships between the product categories customers purchase?
 
-## Business context
+## Dataset at a Glance
 
-The solution uses a fictional e-commerce retailer as its business context. Its purpose is to demonstrate how transactional data can support analysis of sales performance, customer purchasing behavior, product relationships, and operational outcomes.
+| Measure | Value |
+|---|---:|
+| Total Orders | 10,000 |
+| Total Customers | 2,713 |
+| Total Products | 999 |
+| Product Categories | 6 |
+| Observation Period | 2024-04-20 to 2025-04-19 |
+| Total Sales | 5,334,932.86 |
+| Average Order Value | 533.49 |
 
-## Data source
+*Average Order Value (AOV) is calculated by dividing total sales by the total number of orders.*
 
-The selected source is the **E-Commerce Sample Database**:
+**Dataset Note:** The dataset is synthetic and intended for analytical and demonstration purposes. It does not represent actual commercial transactions or real customer behavior.
 
-<https://databasesample.com/datasets/ecommerce-sample-database>
-
-The dataset has previously been described in project planning as a synthetic relational dataset containing 31 tables and 174 columns. These counts, the available files, and the exact schema must be checked against the final downloaded dataset release before implementation. See [`data/README.md`](data/README.md).
-
-**Data handling rule:** preserve original raw files unchanged. Perform cleaning and standardization on separate working copies or through reproducible ETL transformations. Do not commit private, licensed, sensitive, or large raw data files.
-
-## Solution architecture
-
-```text
-Source dataset
-     |
-     v
-Raw / immutable source layer
-     |
-     v
-Staging and data-quality validation
-     |
-     v
-Clean / conformed data layer
-     |
-     v
-Dimensional data warehouse
-     |
-     +------> SQL / OLAP analysis
-     |
-     +------> Python analysis and data mining
-     |             |
-     |             +--> Customer segmentation
-     |             +--> Product association analysis
-     |             +--> Sales forecasting
-     |             +--> Return analysis (subject to label suitability)
-     |
-     +------> Streamlit + Plotly
-     |
-     +------> Power BI
-                   |
-                   v
-        Business insights and recommendations
-```
-
-The physical table names, relationships, measures, and feature definitions are intentionally not hard-coded here. They must be derived from the verified source files and approved warehouse design.
-
-## Repository structure
+## Project Structure
 
 ```text
-ecommerce-bi-customer-analytics/
-├── .github/                 # CI and contribution templates
-├── config/                  # Non-secret configuration templates
-├── data/                    # Data boundaries and dataset instructions
-├── database/                # SQL Server schemas, ETL, warehouse, OLAP
-├── docs/                    # Architecture, methodology, data dictionary
-├── dashboards/              # Streamlit and Power BI deliverables
-├── notebooks/               # Reproducible exploratory/model notebooks
-├── reports/                 # Generated analytical and business reports
-├── scripts/                 # Command-line utilities
-├── src/ecommerce_analytics/ # Reusable Python package
-└── tests/                   # Automated tests
+.
+├── .github/                   # CI workflows and contribution templates
+├── dashboards/
+│   ├── power-bi/              # Power BI documentation
+│   └── streamlit/             # Streamlit dashboard application
+├── data/                      # Raw, interim, and processed datasets
+├── database/
+│   └── schemas/               # SQL Server schema and OLAP scripts
+├── docs/                      # Architecture, data, and analytics documentation
+├── models/
+│   ├── association_analysis/  # Association analysis implementation
+│   └── customer_segmentation/ # Customer segmentation implementation
+├── notebooks/                 # Exploratory analysis notebooks
+├── Power Bi/                  # Power BI project file
+├── reports/                   # Generated analytical outputs and reports
+├── scripts/                   # ETL, data quality, and analysis scripts
+├── src/
+│   └── ecommerce_analytics/   # Python package
+├── tests/                     # Automated tests
+├── CONTRIBUTING.md
+├── Final Report.pdf
+├── pyproject.toml
+└── requirements.txt
 ```
 
-## Technology
+## Technology Stack
 
-- Microsoft SQL Server
-- Python
-- Pandas and NumPy
-- Scikit-learn
-- MLxtend
-- Statsmodels
-- Streamlit and Plotly
-- Power BI
-- Git and GitHub
+| Area | Technologies |
+|---|---|
+| Programming & Analysis | Python, pandas, NumPy, SciPy |
+| Machine Learning & Statistics | scikit-learn, mlxtend, statsmodels |
+| Data Visualization | Matplotlib, Seaborn, Plotly |
+| Interactive Dashboards | Streamlit, Microsoft Power BI |
+| Database & Connectivity | Microsoft SQL Server, SQLAlchemy, pyodbc |
+| Testing & Code Quality | pytest, Ruff |
+| Version Control & CI/CD | Git, GitHub Actions |
 
-See [`pyproject.toml`](pyproject.toml) and [`requirements.txt`](requirements.txt) for Python dependencies.
+## Installation
 
-## Quick start
+**Prerequisites:** Python 3.10 or later.
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
-git clone <REPOSITORY_URL>
+git clone https://github.com/Mariam-022/ecommerce-bi-customer-analytics.git
 cd ecommerce-bi-customer-analytics
 ```
 
-### 2. Create and activate a virtual environment
-
-Windows PowerShell:
-
-```powershell
-py -m venv .venv
-.venv\Scripts\Activate.ps1
-```
-
-macOS / Linux:
+### 2. Create a Virtual Environment
 
 ```bash
-python3 -m venv .venv
+python -m venv .venv
+```
+
+Activate the environment:
+
+**Windows PowerShell:**
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+**macOS / Linux:**
+
+```bash
 source .venv/bin/activate
 ```
 
-### 3. Install dependencies
+### 3. Install Dependencies
 
 ```bash
 python -m pip install --upgrade pip
 pip install -r requirements.txt
-pip install -e .[dev]
+pip install -e ".[dev]"
 ```
 
-### 4. Configure local environment
+## Usage
+
+Run all commands from the project root directory.
+
+### 1. Data Preparation and Quality Checks
 
 ```bash
-cp .env.example .env
+python scripts/etl_data_profiling.py
+python scripts/data_quality_checks.py
 ```
 
-On Windows PowerShell:
+The ETL script reads the `cleaned_orders` worksheet from `data/raw/orders_dataset.xlsx` and generates:
 
-```powershell
-Copy-Item .env.example .env
-```
+- `orders_transformed.xlsx`
+- `data_quality_profile.xlsx`
 
-Set local connection details in `.env`. Never commit `.env` or credentials.
+Both outputs are saved in `data/processed/`.
 
-### 5. Register and profile the dataset
+The data quality script performs validation checks on the transformed dataset.
 
-Place permitted source CSV files under `data/raw/` locally. Keep the originals unchanged.
-
-Run:
+### 2. Exploratory Data Analysis and Statistical Analysis
 
 ```bash
-python scripts/profile_dataset.py --input-dir data/raw --output-dir reports/data-profiling
+python scripts/python_analysis/analysis_pipeline.py
 ```
 
-Review the generated file inventory and profiling outputs before designing table mappings or transformations.
+The analysis pipeline reads the Excel dataset by default and generates analytical outputs, including:
 
-### 6. Run tests
+- Descriptive statistics and data summaries.
+- Sales aggregations by category, channel, state, and month.
+- Customer and order-level analytical features.
+- Correlation analysis.
+- Statistical tests.
+- Data quality and outlier summaries.
+- Visualizations and consolidated analytical tables.
+
+Outputs are saved in `reports/python_analysis/`.
+
+**Optional: SQL Server as the data source**
 
 ```bash
-pytest
+python scripts/python_analysis/analysis_pipeline.py --source sqlserver
 ```
 
-## Implementation sequence
+The default SQL Server configuration is:
 
-1. Verify dataset release, file inventory, schema, and data licensing.
-2. Profile source files and document relationships and data-quality issues.
-3. Define business metrics and warehouse grain.
-4. Implement staging, validation, transformation, and warehouse loading.
-5. Implement and document the five OLAP operations: Slice, Dice, Roll-Up, Drill-Down, and Pivot.
-6. Complete exploratory and statistical analysis in Python.
-7. Implement and evaluate suitable data mining methods.
-8. Build the Streamlit/Plotly and Power BI dashboards.
-9. Convert validated findings into business recommendations.
-10. Run end-to-end checks and prepare release documentation.
+| Parameter | Default |
+|---|---|
+| Server | `localhost\SQLEXPRESS` |
+| Database | `NEW_DWH` |
+| ODBC Driver | `ODBC Driver 17 for SQL Server` |
 
-Detailed guidance is maintained under [`docs/`](docs/).
+Use `--help` to view the available command-line arguments and configuration options.
 
-## Reproducibility and governance
+### 3. Customer Segmentation
 
-- Keep raw source data immutable.
-- Track transformations and metric definitions in version control.
-- Separate development configuration from secrets.
-- Record model parameters, evaluation metrics, and training data scope.
-- Use chronological validation for forecasting.
-- Prevent target leakage in predictive models.
-- Do not interpret association as causation.
-- Do not publish generated outputs containing personal or sensitive data.
-- Do not commit large datasets or model binaries without an explicit storage decision.
+```bash
+python -m models.customer_segmentation.pipeline
+```
+
+The customer segmentation pipeline applies K-Means clustering to customer-level behavioral features to identify distinct purchasing patterns.
+
+The executed pipeline produced five customer clusters from 2,713 customers.
+
+**Evaluation Results:**
+
+| Metric | Result |
+|---|---:|
+| Number of Clusters | 5 |
+| Silhouette Score | 0.3288 |
+| Davies-Bouldin Index | 0.9730 |
+| Calinski-Harabasz Index | 1967.0490 |
+
+The silhouette score indicates moderate cluster separation, meaning that some overlap exists between customer groups.
+
+**Generated Outputs:**
+
+Saved in `reports/customer_segmentation/`:
+
+| File | Description |
+|---|---|
+| `customer_segments.csv` | Customer-level cluster assignments |
+| `evaluation_metrics.csv` | Clustering evaluation metrics |
+| `cluster_distribution.csv` | Customer counts and proportions per cluster |
+| `segment_profile.csv` | Behavioral and business profiles of the clusters |
+
+*Note: `segment_profile.csv` is generated locally but is currently not tracked in Git.*
+
+### 4. Association Analysis
+
+Run the following command to generate the association analysis reports:
+
+```bash
+python -c "from models.association_analysis.reporting import generate_association_reports; results = generate_association_reports(r'data/processed/orders_transformed.xlsx'); print(results['summary'].to_string(index=False))"
+```
+
+The analysis investigates relationships between product categories purchased by customers, with customers grouped according to their purchase frequency.
+
+**Analytical Approach:**
+
+- Customer-level category baskets rather than same-order product combinations.
+- Frequency-based customer segmentation.
+- Association rule mining.
+- Statistical validation using Chi-square or Fisher's exact tests, as appropriate.
+- Benjamini-Hochberg false-discovery-rate correction.
+- Held-out customer validation and rule stability analysis.
+
+**Key Findings:**
+
+| Measure | Result |
+|---|---:|
+| Discovered Rules | 260 |
+| Statistically Testable Rules | 230 |
+| FDR-Significant Rules | 6 |
+| Significant Positive Associations | 0 |
+
+Six rules were statistically significant after false-discovery-rate correction, and all six showed negative associations in the held-out customer data.
+
+No statistically significant positive associations were identified. Therefore, the results do not establish reliable product-bundling or cross-selling opportunities.
+
+**Important Methodological Note:** Each source order contains only one product. Consequently, conventional same-order market-basket analysis is not applicable. The implementation instead examines customer-level category purchasing patterns across multiple orders.
+
+Generated reports are saved in `reports/association_analysis/`.
+
+## SQL Server and OLAP
+
+SQL Server scripts are located in `database/schemas/`.
+
+| Script | Description |
+|---|---|
+| `00_create_schemas.sql` | Creates the `staging`, `clean`, `dw`, and `audit` schemas |
+| `OLAP_Queries.sql` | Creates the `dw.vw_Sales_Cube` view and demonstrates OLAP operations |
+
+The OLAP queries demonstrate:
+
+- Slice and Dice
+- Roll-up and Drill-down
+- Pivot
+- CUBE
+
+An optional columnstore index definition is also included as commented-out SQL and is not executed by default.
+
+**Warehouse Prerequisite:** The repository does not include the scripts required to create and populate the fact and dimension tables. The OLAP queries assume that the required warehouse tables already exist in the `NEW_DWH` database.
+
+## Interactive Dashboards
+
+### Streamlit Dashboard
+
+**Live Application:** [E-Commerce BI & Customer Analytics](https://ecommerce-bi-customer-analytics.streamlit.app/)
+
+Run the dashboard locally:
+
+```bash
+pip install -r dashboards/streamlit/requirements.txt
+streamlit run dashboards/streamlit/app.py
+```
+
+The application attempts to retrieve data from the SQL Server warehouse first. If the warehouse is unavailable, it falls back to the generated CSV file:
+
+`reports/python_analysis/order_features.csv`
+
+**Dashboard Sections:**
+
+- Sales Trends
+- Product Analysis
+- Customer Analysis
+- Geographic Analysis
+- Operations
+- Data Overview
+
+For additional setup information, see the [Streamlit Dashboard Guide](dashboards/streamlit/README.md).
+
+### Power BI Dashboard
+
+The Power BI project is available at:
+
+`Power Bi/ProjectPowerbi.pbix`
+
+Open the file using Microsoft Power BI Desktop to explore the interactive reports.
+
+## Testing and Code Quality
+
+The project includes automated tests covering key analytical components and validation logic.
+
+Run the test suite:
+
+```bash
+python -m pytest -v
+```
+
+Run code quality checks:
+
+```bash
+ruff check .
+```
+
+**Continuous Integration:** GitHub Actions automatically runs the configured tests and code quality checks on pushes and pull requests targeting the `main` branch.
+
+## Documentation
+
+Additional project documentation is available in the [`docs/`](docs/) directory.
+
+It includes:
+
+- Solution overview.
+- Requirements traceability.
+- Architecture decisions.
+- Data quality policy.
+- Dataset register.
+- Model evaluation policy.
+- Data dictionary and metric definition templates.
+
+Some documentation files are provided as templates for future extension.
+
+## Project Limitations
+
+- The dataset is synthetic and does not represent real-world commercial activity.
+- The repository does not include the complete SQL Server warehouse creation and loading process.
+- Sales forecasting and return prediction are outside the implemented project scope.
+- Association analysis identifies statistical relationships, not causal effects.
+- Customer segmentation results depend on the selected features and clustering configuration.
 
 ## Contributing
 
-Read [`CONTRIBUTING.md`](CONTRIBUTING.md) before creating a branch or pull request.
+Contributions, suggestions, and improvements are welcome.
+
+Please review the [Contributing Guidelines](CONTRIBUTING.md) before submitting changes.
 
 ## License
 
-No open-source license is asserted by this starter repository. Add a license only after confirming the ownership and redistribution rights for the project code and data.
+No open-source license has currently been assigned to this repository. Redistribution and reuse permissions should be clarified before a license is added.
